@@ -24,6 +24,7 @@ import com.j3d.engine.react.events.payloads.ChangeCentreEventPayload;
 import com.j3d.engine.scene.SceneManager;
 import com.j3d.engine.scene.nodes.Thing;
 import com.j3d.engine.scene.nodes.geometry.*;
+import com.j3d.engine.scene.nodes.geometry.base.GHasList;
 import com.j3d.engine.scene.nodes.util.tri.TriangulationMethod;
 import com.j3d.gen.settings.Settings;
 import com.j3d.ui.SafeJLabel;
@@ -226,12 +227,11 @@ public abstract class AbstractTransform extends Subcommand implements KeyedState
 
         references = switch (faceMode) {
             case TRIANGLES -> new ArrayList<>(StaticRefs.throwIfNull(StaticRefs.getSceneManager()).getSelected().stream()
-                    .filter(obj -> obj instanceof GTri || obj instanceof GCurve || obj instanceof GPolygon || obj instanceof GPolyline)
+                    .filter(obj -> obj instanceof GTri || obj instanceof GHasList)
                     .flatMap(obj -> {
                         return switch (obj) {
                             case GTri t -> t.getLegStream().flatMap(GLine::getPointStream);
-                            case GCurve o -> o.getPointStream();
-                            case GPolyline o -> o.getPoints().stream();
+                            case GHasList o -> o.getPointStream();
                             default -> ((GPolygon) obj).getPoints().stream();
                         };
                     })

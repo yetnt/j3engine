@@ -17,6 +17,7 @@ import com.j3d.utility.Parsing;
 import com.yetnt.utils.builders.InlineHTML;
 import com.yetnt.utils.functional.consumer.QuadConsumer;
 import com.yetnt.utils.tuple.SamePair;
+import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
 import java.awt.*;
@@ -403,7 +404,7 @@ public class TypingHints {
      * @param init The initial list of {@link CmdToken}s, including any tagged arguments.
      * @return The modified {@link InlineHTML} with the tagged argument hint appended and styled.
      */
-    private InlineHTML colourTaggedArgs(InlineHTML rich, Command command, ArrayList<CmdToken> init) {
+    private InlineHTML colourTaggedArgs(InlineHTML rich, Command command, @NotNull ArrayList<CmdToken> init) {
         if (init.stream()
                 .anyMatch(tk -> tk.getType() == CmdToken.Type.TAGGED)) {
             return new InlineHTML(
@@ -562,7 +563,7 @@ public class TypingHints {
      * different from what the arg expects, e.g. the user giving a {@link GTri}'s id but the arg expects
      * {@code <point>}, then this is coloured incorrectly.
      */
-    private InlineHTML idReferenceMatch(String arg, CmdToken token) {
+    private InlineHTML idReferenceMatch(String arg, @NotNull CmdToken token) {
         if (token.getType() == CmdToken.Type.STRING) {
             // check if its maybe like a uuid
             String regex =
@@ -578,8 +579,7 @@ public class TypingHints {
         } else {
             // it works. im not changing it. damn you if you dare change
             // this beautiful piece of code.
-            String input = token.getType().toUsage().substring(0, 2) + arg.substring(1, 3);
-            if (GObjectRegistry.tHintsUsageStringTypeMatch(input))
+            if (GObjectRegistry.tHintsUsageStringTypeMatch(token.getType().toUsage()) || token.getType().toUsage().equals("thing"))
                 return correctType(arg);
             else
                 return incorrectType(arg);
@@ -592,7 +592,7 @@ public class TypingHints {
      * @param token The token to check against
      * @return A styled {@link InlineHTML} which colours the given expected argument
      */
-    private InlineHTML numberMatch(String arg, CmdToken token) {
+    private InlineHTML numberMatch(String arg, @NotNull CmdToken token) {
         // check all posible cases.
         if (token.getType() != CmdToken.Type.INT && token.getType() != CmdToken.Type.DOUBLE) {
             // incorrect.

@@ -4,6 +4,7 @@ import com.j3d.StaticConfig;
 import com.j3d.StaticRefs;
 import com.j3d.engine.math.ScreenPoint;
 import com.j3d.engine.math.matrix.Vector3;
+import com.j3d.engine.scene.SceneObjectTags;
 import com.j3d.engine.scene.draw.RenderState;
 import com.j3d.engine.scene.draw.ViewType;
 import com.j3d.engine.scene.nodes.geometry.GObject;
@@ -16,8 +17,20 @@ import java.util.UUID;
 
 import static com.j3d.engine.scene.nodes.geometry.GPoint.DIAMETER;
 
-public class Point extends Vector3 implements Pure {
+public class Point extends Vector3 implements Pure<Point> {
     private boolean isValid = true;
+    private SceneObjectTags inheritedTags = new SceneObjectTags();
+
+    @Override
+    public Point inherit(SceneObjectTags tags) {
+        this.inheritedTags = tags;
+        return this;
+    }
+
+    @Override
+    public SceneObjectTags getInherited() {
+        return inheritedTags;
+    }
 
     public Point(double x, double y, double z) {
         super(x, y, z);

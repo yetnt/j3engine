@@ -95,3 +95,5 @@ JCCXXX -> J3DErr (prefixed J cuz why not)
 51463 -> PF4 could not find the winding point referenced by the current triangle.
 51464 -> PF4 could not find the point referenced by the curve.
 51465 -> PF4 could not find the layer referenced by the thing.
+51466 -> PF4 could not find the point referenced by the polyline
+51467 -> PF4 could not find the point referenced by the polygon

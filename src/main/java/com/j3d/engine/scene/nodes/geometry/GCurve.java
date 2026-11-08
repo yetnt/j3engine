@@ -10,6 +10,7 @@ import com.j3d.engine.scene.copy.CopyProperties;
 import com.j3d.engine.scene.copy.InvalidCopyException;
 import com.j3d.engine.scene.draw.RenderState;
 import com.j3d.engine.scene.nodes.geometry.base.DecomposeWhenDrawn;
+import com.j3d.engine.scene.nodes.geometry.base.GHasList;
 import com.j3d.gen.properties.Property;
 import com.j3d.jaiva.EngineObject;
 import com.j3d.jaiva.TypeConverter;
@@ -25,13 +26,16 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-public final class GCurve extends GObject implements IdempotentEventListener<GPointMovedEvent, SamePair<Double>>, DecomposeWhenDrawn<Segment> {
+public final class GCurve extends GObject implements
+        IdempotentEventListener<GPointMovedEvent, SamePair<Double>>, DecomposeWhenDrawn<Segment>,
+        GHasList {
 
     private GPoint start;
     private GPoint controlPoint;
     private GPoint end;
     private int amount = 50;
     private boolean deletedState;
+
 
     @NotNull
     public static GCurve fromRaw(String id, GPoint st, GPoint cp, GPoint en, Color col, int amount) {
@@ -106,8 +110,9 @@ public final class GCurve extends GObject implements IdempotentEventListener<GPo
                 .add(end.getPivot().mult(t*t));
     }
 
-    public Stream<GPoint> getPointStream() {
-        return Stream.of(start, controlPoint, end);
+    @Override
+    public ArrayList<GPoint> getPoints() {
+        return new ArrayList<>(List.of(start, controlPoint, end));
     }
 
     public GPoint getStart() {
@@ -124,7 +129,7 @@ public final class GCurve extends GObject implements IdempotentEventListener<GPo
 
     public ArrayList<GPoint> explode() {
         deletedState = true;
-        ArrayList<GPoint> pointsList = getPointStream().collect(Collectors.toCollection(ArrayList::new));
+        ArrayList<GPoint> pointsList = getPoints();
         pointsList.forEach(point -> {
             if (point != null) {
                 point.explode(this);
@@ -150,7 +155,7 @@ public final class GCurve extends GObject implements IdempotentEventListener<GPo
             double t = (double) i / amount;
             Vector3 next = point(t);
 
-            segments.add(new Segment(prev, next).toRenderState(this));
+            segments.add(new Segment(prev, next).inherit(getTags()).toRenderState(this));
 
             prev = next;
         }

@@ -16,8 +16,20 @@ public final class SceneObjectTags extends HashMap<Pair<String, Class<?>>, Objec
     @Nullable
     public <T> T get(String key, @NotNull Class<?> tagProvider, @NotNull Class<T> ofClass) {
         Object t = get(new Pair<>(key, tagProvider));
+        if (t == null) return null;
         if (ofClass.isAssignableFrom(t.getClass())) return ofClass.cast(t);
         return null;
+    }
+
+    public <T> boolean hasValueFromAnyClass(String key, T value) {
+        Map<Class<?>, Object> map = getTagsOfKey(key);
+        if (map.isEmpty()) return false;
+        for (Map.Entry<Class<?>, Object> entry : map.entrySet()) {
+            if (entry.getValue().equals(value)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void put(String key, @NotNull Class<?> tagProvider, @NotNull Object value) {

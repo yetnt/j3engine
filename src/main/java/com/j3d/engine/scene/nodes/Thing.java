@@ -7,6 +7,10 @@ import com.j3d.engine.react.actions.Action;
 import com.j3d.engine.react.actions.ConstructorAction;
 import com.j3d.engine.react.actions.DirtyVoidAction;
 import com.j3d.engine.react.actions.VoidAction;
+import com.j3d.engine.react.events.EventEmitter;
+import com.j3d.engine.react.events.EventListener;
+import com.j3d.engine.react.events.EventPayload;
+import com.j3d.engine.react.events.EventType;
 import com.j3d.engine.scene.SceneManager;
 import com.j3d.engine.scene.SceneObjectTags;
 import com.j3d.engine.scene.nodes.geometry.GLine;
@@ -15,6 +19,7 @@ import com.j3d.engine.scene.nodes.geometry.GPoint;
 import com.j3d.engine.scene.nodes.geometry.GTri;
 import com.j3d.engine.scene.nodes.layer.Layer;
 import com.j3d.gen.properties.Property;
+import com.j3d.gen.settings.Settings;
 import com.j3d.jaiva.EngineObject;
 import com.j3d.jaiva.TypeConverter;
 import com.j3d.jaiva.packs.getters.GettersPack;
@@ -225,6 +230,16 @@ public final class Thing implements SceneObjectList {
         l = l == null ? StaticRefs.throwIfNull(StaticRefs.getSceneManager()).layers.get(1) : l;
         if (l.getName().equals(Layer.BACKGROUND_ID)) {
             isBg = true;
+            final Thing thisInstance = this;
+            Settings.sceneProperties.axisLength.attachListener(new EventListener() {
+                @Override
+                public <K> void onEvent(EventType event, EventPayload<K> properties) {
+                    if (event != EventType.SETTING_CODE_UPDATED && event != EventType.SUPDATED)
+                        return;
+
+                    thisInstance.objects.clear();
+                }
+            });
         }
         l.add(this);
         this.name = name;
@@ -244,20 +259,7 @@ public final class Thing implements SceneObjectList {
      * @param name The name of the Thing.
      */
     public Thing(Layer l, String name) {
-        toggleSaved();
-        l = l == null ? StaticRefs.throwIfNull(StaticRefs.getSceneManager()).layers.get(1) : l;
-        if (l.getName().equals(Layer.BACKGROUND_ID)) {
-            isBg = true;
-        }
-        l.add(this);
-        this.name = name;
-        id = UUID.randomUUID();
-        if (isBg)
-            return;
-        // Add to history for undo/redo functionality
-        parent = l;
-        invokeSwingHooks();
-
+        this(l, name, true);
     }
 
     /**
@@ -301,12 +303,26 @@ public final class Thing implements SceneObjectList {
 //            graphics2D.setColor(new Color(52, 52, 52));
             graphics2D.setColor(J3DTheme.BACKGROUND.color());
             graphics2D.fillRect(0, 0, StaticConfig.screenSize.width, StaticConfig.screenSize.height);
-            StaticRefs.throwIfNull(StaticRefs.getSceneManager()).axis(graphics2D, StaticRefs.getCamera());
-            StaticRefs.throwIfNull(StaticRefs.getSceneManager()).axisGrid(graphics2D, StaticRefs.getCamera());
-            return;
+
+            if (getObjects().isEmpty()) {
+                ArrayList<GObject> objs1 = StaticRefs.throwIfNull(StaticRefs.getSceneManager()).axis(StaticRefs.getCamera());
+                ArrayList<GObject> objs2 = StaticRefs.throwIfNull(StaticRefs.getSceneManager()).axisGrid();
+
+                this.objects.addAll(objs1);
+                this.objects.addAll(objs2);
+
+                this.objects.forEach(EventEmitter::detachAll);
+            }
+//            objects.stream()
+//                    .map(GObject::genericRenderStateList)
+//                    .flatMap(ArrayList::stream)
+//                    .forEach(StaticRefs.throwIfNull(StaticRefs.getSceneManager()).getRenderer()::register);
+//
+//            return;
+        } else {
+            if (isForDeletion() || isHidden()) return;
         }
 
-        if (isForDeletion() || isHidden()) return;
         objects.stream()
                 .map(GObject::genericRenderStateList)
                 .flatMap(ArrayList::stream)

@@ -173,7 +173,7 @@ public final class GTri extends GObject implements IdempotentEventListener<GPoin
     public RenderState<Triangle, GObject> toRenderState() {
         if (renderState != null) renderState.invalidate();
         if (renderState == null || !renderState.isValid()) {
-            renderState = toTriangle().toRenderState(this);
+            renderState = toTriangle().inherit(getTags()).toRenderState(this);
             renderState.getPure().setDoubleSided(doubleSided);
         }
         return renderState;

@@ -165,18 +165,9 @@ public enum GObjectRegistry {
         return false;
     }
 
-    /**
-     * Checks if the given string matches a specific pattern derived from the simple name of a registered GObject.
-     * The pattern is formed by repeating the first two characters of the simple name twice (e.g., "curve" -> "cucu", "line" -> "lili").
-     * This is primarily used for typing hints in command line interfaces.
-     * @param letters The string to match.
-     * @return {@code true} if the string matches the pattern for any registered GObject, {@code false} otherwise.
-     * @see com.j3d.engine.interact.cmd.complete.TypingHints
-     */
     public static boolean tHintsUsageStringTypeMatch(String letters) {
         for (GObjectRegistry registry : values()) {
-            // input like "curve" would be "cucu" or "line" "lili"
-            if (registry.getSimpleName().substring(0, 2).repeat(2).equals(letters)) {
+            if (registry.simpleName.equals(letters)) {
                 return true;
             }
         }

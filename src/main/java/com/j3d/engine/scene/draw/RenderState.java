@@ -3,9 +3,14 @@ package com.j3d.engine.scene.draw;
 import com.j3d.engine.geometry.Drawable;
 import com.j3d.engine.geometry.Pure;
 import com.j3d.engine.math.matrix.Vector3;
+import com.j3d.engine.scene.SceneManager;
+import com.j3d.engine.scene.SceneObjectTags;
+import com.j3d.engine.scene.nodes.CommonTags;
 import com.j3d.engine.scene.nodes.geometry.GObject;
+import com.yetnt.utils.collection.HashMultiMap;
 
 import java.awt.*;
+import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
 
@@ -19,7 +24,7 @@ import java.util.function.Consumer;
  *
  * @author Lehlogonolo Poole
  */
-public class RenderState<P extends Pure, G extends GObject> implements Drawable {
+public class RenderState<P extends Pure<P>, G extends GObject> implements Drawable {
     /**
      * The graphical object instance that this render state belongs to.
      */
@@ -33,6 +38,9 @@ public class RenderState<P extends Pure, G extends GObject> implements Drawable 
      * Whether this render state is valid or not.
      */
     private boolean valid = true;
+
+    private final SceneObjectTags inheritedTags;
+
     private Consumer<Graphics2D> onDraw = (g) -> {};
     private Consumer<Graphics2D> onDrawSelected = (g) -> {};
 
@@ -40,6 +48,7 @@ public class RenderState<P extends Pure, G extends GObject> implements Drawable 
         id = parentInstance.getId();
         this.pure = pureInstance;
         this.parent = parentInstance;
+        this.inheritedTags = this.pure.getInherited();
     }
 
     /**
@@ -82,7 +91,19 @@ public class RenderState<P extends Pure, G extends GObject> implements Drawable 
 
     @Override
     public void draw(Graphics2D graphics2D) {
+        Integer stroke = inheritedTags.get(CommonTags.RENDERER_STROKE_SIZE, SceneManager.class, Integer.class);
+        Stroke stroke1 = graphics2D.getStroke();
+        if (stroke != null)
+            graphics2D.setStroke(new BasicStroke(stroke));
         onDraw.accept(graphics2D);
+        graphics2D.setStroke(stroke1);
+
+        Map<Class<?>, Object> postDraw = inheritedTags.getTagsOfKey(CommonTags.RENDERER_POST_DRAW);
+        postDraw.forEach((key, value) -> {
+            if (value instanceof Consumer<?> consumer)
+                // pray they want a graphics and just give it to em.
+                ((Consumer<Graphics2D>) consumer).accept(graphics2D);
+        });
     }
 
     @Override

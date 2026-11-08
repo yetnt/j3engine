@@ -2,10 +2,12 @@ package com.j3d.engine.interact.selection;
 
 import com.j3d.StaticRefs;
 import com.j3d.engine.scene.SceneManager;
+import com.j3d.engine.scene.nodes.CommonTags;
 import com.j3d.engine.scene.nodes.Thing;
 import com.j3d.engine.scene.nodes.geometry.GLine;
 import com.j3d.engine.scene.nodes.geometry.GObject;
 import com.j3d.engine.scene.nodes.geometry.GTri;
+import com.j3d.engine.scene.nodes.geometry.base.GHasList;
 import com.j3d.engine.scene.nodes.layer.Layer;
 import org.jetbrains.annotations.NotNull;
 
@@ -40,8 +42,12 @@ public class SelectionManager {
      */
     public SelectionManager(ArrayList<Layer> objects, SelectionQuery selectionQuery) {
         for (Layer layer : objects) {
+            if (layer.getName().equals(Layer.BACKGROUND_ID))
+                continue;
             for (Thing t : layer) {
                 for (GObject obj : t.getObjects()) {
+                    if (obj.getTags().hasValueFromAnyClass(CommonTags.UNSELECTABLE, true))
+                        continue;
                     HashSet<GObject> objectsToSelect = new HashSet<>();
                     SceneManager sm = StaticRefs.throwIfNull(StaticRefs.getSceneManager());
                     switch (selectionQuery.type) {
@@ -53,12 +59,18 @@ public class SelectionManager {
                             // If any part of the object is within the selection, it is considered selected.
                             if (selectionQuery.has(obj, true)) {
                                 selected.add(obj);
-                                if (obj instanceof GLine l) {
-                                    objectsToSelect.add(l.getA());
-                                    objectsToSelect.add(l.getB());
-                                } else if (obj instanceof GTri tri) {
-                                    tri.getLegStream().forEach(objectsToSelect::add);
-                                    tri.getWinding().stream().forEach(objectsToSelect::add);
+                                switch (obj) {
+                                    case GLine l -> {
+                                        objectsToSelect.add(l.getA());
+                                        objectsToSelect.add(l.getB());
+                                    }
+                                    case GTri tri -> {
+                                        tri.getLegStream().forEach(objectsToSelect::add);
+                                        tri.getWinding().stream().forEach(objectsToSelect::add);
+                                    }
+                                    case GHasList hl -> objectsToSelect.addAll(hl.getPoints());
+                                    default -> {
+                                    }
                                 }
                             }
                         }

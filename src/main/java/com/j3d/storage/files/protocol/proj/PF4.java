@@ -139,8 +139,8 @@ public final class PF4 extends ProjectFile {
                 final SuperMap<GLine> lines = readLines(dis, points, throbber);
                 final SuperMap<GTri> tris = readTris(dis, lines, points, throbber);
                 final SuperMap<GCurve> curves = readCurves(dis, points, throbber);
-                final SuperMap<GPolygon> polygons = readPolygons(dis, points, throbber);
                 final SuperMap<GPolyline> polylines = readPolylines(dis, points, throbber);
+                final SuperMap<GPolygon> polygons = readPolygons(dis, points, throbber);
 
                 HashMap<UUID, Thing> things = readThings(dis, layers, throbber);
                 sceneObjectLists.addAll(things.values());
@@ -286,7 +286,7 @@ public final class PF4 extends ProjectFile {
             Layer l = layers.get(parentLayerName);
 
             ifAnyNull(
-                    "thing", id, "layer", 365, l
+                    "thing", id, "layer", 465, l
             );
 
             Thing t =
@@ -375,7 +375,7 @@ public final class PF4 extends ProjectFile {
             consumeEndList(dis, "polygons points");
 
             ifAnyNull(
-                    "polygon", id, "points", 362, points1.toArray(new GPoint[0])
+                    "polygon", id, "points", 467, points1.toArray(new GPoint[0])
             );
 
             GPolygon pLine = GPolygon.fromRaw(
@@ -459,7 +459,7 @@ public final class PF4 extends ProjectFile {
             consumeEndList(dis, "polylines points");
 
             ifAnyNull(
-                    "polyline", id, "points", 362, points1.toArray(new GPoint[0])
+                    "polyline", id, "points", 466, points1.toArray(new GPoint[0])
             );
 
             GPolyline pLine = GPolyline.fromRaw(
@@ -532,7 +532,7 @@ public final class PF4 extends ProjectFile {
             GPoint C = pointSuperMap.getIdMap().get(end);
 
             ifAnyNull(
-                    "curve", id, "point", 364, A, B, C
+                    "curve", id, "point", 464, A, B, C
             );
 
             GCurve curve = GCurve.fromRaw(id.toString(), A, B, C, col, amount);
@@ -611,10 +611,10 @@ public final class PF4 extends ProjectFile {
             boolean isDoubleSided = dis.readBoolean();
 
             ifAnyNull(
-                    "tri", id, "line", 362, LegA, LegB, LegC
+                    "tri", id, "line", 462, LegA, LegB, LegC
             );
             ifAnyNull(
-                    "tri", id, "winding point", 363, p1, p2, p3
+                    "tri", id, "winding point", 463, p1, p2, p3
             );
 
             GTri tri = GTri.fromV3Raw(
@@ -685,7 +685,7 @@ public final class PF4 extends ProjectFile {
             GPoint B = pointSuperMap.getIdMap().get(b);
 
             ifAnyNull(
-                    "lines", id, "points", 361, A, B
+                    "lines", id, "points", 461, A, B
             );
 
             GLine line = GLine.fromRaw(
@@ -786,7 +786,7 @@ public final class PF4 extends ProjectFile {
         if (!utf.equals("?")) {
            StaticRefs.getErrs().handle(
                    ProjectFileException.corrupted(
-                           "PF3 (at "+errStr+") expected the begin list delimiter. Instead got " + utf + ".")
+                           "PF4 (at "+errStr+") expected the begin list delimiter. Instead got " + utf + ".")
                            .code(451)
            );
         }
@@ -811,7 +811,7 @@ public final class PF4 extends ProjectFile {
         String utf = dis.readUTF();
         if (!utf.equals("!")) {
             StaticRefs.getErrs().handle(
-                            ProjectFileException.corrupted("PF3 (at "+errStr+") expected the end of list delimiter but got " + utf + ".")
+                            ProjectFileException.corrupted("PF4 (at "+errStr+") expected the end of list delimiter but got " + utf + ".")
                             .code(452)
             );
         }
@@ -836,7 +836,7 @@ public final class PF4 extends ProjectFile {
         byte b = dis.readByte();
         if (b != (byte) 0x11111111) {
             StaticRefs.getErrs().handle(
-                    ProjectFileException.corrupted("PF3 (at "+errStr+"["+index+"]) expected the before element delimiter but got " + b + ".")
+                    ProjectFileException.corrupted("PF4 (at "+errStr+"["+index+"]) expected the before element delimiter but got " + b + ".")
                             .code(453)
             );
         }
@@ -861,7 +861,7 @@ public final class PF4 extends ProjectFile {
         short s = dis.readShort();
         if (s != 69) {
             StaticRefs.getErrs().handle(
-                    ProjectFileException.corrupted("PF3 expected the end of file magic number (69) but got " + s + ".")
+                    ProjectFileException.corrupted("PF4 expected the end of file magic number (69) but got " + s + ".")
                             .code(454)
             );
         }
@@ -886,7 +886,7 @@ public final class PF4 extends ProjectFile {
      * @param code The error code to associate with the {@link ProjectFileException}.
      * @param objs A variable argument list of {@link SceneObject}s to check for null.
      */
-    private static void ifAnyNull(String errStr, UUID id, String label, int code, @NotNull SceneObject...objs) {
+        private static void ifAnyNull(String errStr, UUID id, String label, int code, @NotNull SceneObject...objs) {
         for (SceneObject o : objs) {
             if (o == null) {
                 StaticRefs.getErrs().handle(

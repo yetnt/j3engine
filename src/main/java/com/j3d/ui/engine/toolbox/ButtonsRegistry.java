@@ -102,7 +102,7 @@ public abstract class ButtonsRegistry {
                             Executors.newSingleThreadScheduledExecutor();
 
                     executor.scheduleAtFixedRate(() -> SwingUtilities.invokeLater(() -> {
-                        if (StaticRefs.throwIfNull(StaticRefs.getSceneManager()) == null) return;
+                        if (StaticRefs.getSceneManager() == null) return;
                         int selected = StaticRefs.throwIfNull(StaticRefs.getSceneManager()).getSelected().size();
                         a.setText(
                                 (selected == 0 ? "No " : selected)

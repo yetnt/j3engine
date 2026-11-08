@@ -8,7 +8,9 @@ import com.j3d.engine.react.events.payloads.GPointMovedEvent;
 import com.j3d.engine.scene.copy.CopyProperties;
 import com.j3d.engine.scene.copy.InvalidCopyException;
 import com.j3d.engine.scene.draw.RenderState;
+import com.j3d.engine.scene.nodes.CommonTags;
 import com.j3d.engine.scene.nodes.geometry.base.DecomposeWhenDrawn;
+import com.j3d.engine.scene.nodes.geometry.base.GHasList;
 import com.j3d.engine.scene.nodes.geometry.base.WindingDir;
 import com.j3d.engine.scene.nodes.util.tri.Triangulation;
 import com.j3d.engine.scene.nodes.util.tri.TriangulationMethod;
@@ -29,7 +31,8 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 public final class GPolygon extends GObject implements
-        IdempotentEventListener<GPointMovedEvent, Vector3>, DecomposeWhenDrawn<Triangle> {
+        IdempotentEventListener<GPointMovedEvent, Vector3>, DecomposeWhenDrawn<Triangle>,
+        GHasList {
 
     private final ArrayList<GPoint> points = new ArrayList<>();
     private WindingDir windingDir = WindingDir.CLOCKWISE;
@@ -70,7 +73,7 @@ public final class GPolygon extends GObject implements
         triangles.tris().forEach(tri -> {
             if (windingDir == WindingDir.COUNTERCLOCKWISE)
                 tri = tri.flip();
-            RenderState<Triangle, GObject> r = tri.toTriangle().toRenderState(this);
+            RenderState<Triangle, GObject> r = tri.toTriangle().inherit(getTags()).toRenderState(this);
             r.getPure().setDoubleSided(false); // polygons always experience back-face cullin.
             renderState.add(r);
         });
@@ -211,7 +214,7 @@ public final class GPolygon extends GObject implements
             lines.add(l2);
             lines.add(l3);
         });
-        lines.forEach(line -> line.tag("volatile", getClass(), this));
+        lines.forEach(line -> line.tag(CommonTags.VOLATILE, getClass(), this));
         return lines;
     }
 

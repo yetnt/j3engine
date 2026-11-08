@@ -163,6 +163,7 @@ permits PF1, PF2, PF3, PF4 {
             case 1 -> StaticRefs.getProjectFileV1();
             case 2 -> StaticRefs.getProjectFileV2();
             case 3 -> StaticRefs.getProjectFileV3();
+            case 4 -> StaticRefs.getProjectFileV4();
             default -> {
                 StaticRefs.getErrs().handle(
                         new J3DFileException("Attempt to finder a J3D project version which does not exist")
@@ -243,6 +244,7 @@ permits PF1, PF2, PF3, PF4 {
                 case 1 -> V1;
                 case 2 -> V2;
                 case 3 -> V3;
+                case 4 -> V4;
                 default -> throw new
                         UnsupportedOperationException("No verison of " + n);
             };

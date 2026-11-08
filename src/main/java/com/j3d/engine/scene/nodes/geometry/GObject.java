@@ -9,6 +9,7 @@ import com.j3d.engine.scene.copy.CanCopy;
 import com.j3d.engine.scene.copy.CopyProperties;
 import com.j3d.engine.scene.copy.InvalidCopyException;
 import com.j3d.engine.scene.draw.RenderState;
+import com.j3d.engine.scene.nodes.CommonTags;
 import com.j3d.gen.properties.Property;
 import com.j3d.jaiva.EngineObject;
 import com.j3d.jaiva.TypeConverter;
@@ -73,7 +74,7 @@ permits GPoint, GLine, GTri, GCurve, GPolygon, GPolyline {
         // addprops()
     }
 
-    public <T extends Pure> ArrayList<RenderState<T, GObject>> genericRenderStateList() {
+    public <T extends Pure<T>> ArrayList<RenderState<T, GObject>> genericRenderStateList() {
         return new ArrayList<>();
     }
 
@@ -83,6 +84,10 @@ permits GPoint, GLine, GTri, GCurve, GPolygon, GPolyline {
                     .holds(Vector3.class)
                     .setDescription("The pivot of this object, usually its geometric centre")
                     .setNewValueConsumer(this::setPivot);
+
+    protected boolean isFake() {
+        return getTags().toKeyMultiMap().getValues(CommonTags.UNSELECTABLE) != null;
+    }
 
     private void addProps() {
         properties.add(
@@ -250,4 +255,5 @@ permits GPoint, GLine, GTri, GCurve, GPolygon, GPolyline {
             return TypeConverter.fromArr(arr);
         }
     }
+
 }

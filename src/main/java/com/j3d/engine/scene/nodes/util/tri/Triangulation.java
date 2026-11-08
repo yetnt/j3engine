@@ -6,8 +6,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.function.Supplier;
 
 public enum Triangulation {
-    EARCLIPPING(TriangulationMethod.Fetch::getEarClipping, (byte) 1),
     DELAUNAY(TriangulationMethod.Fetch::getDelaunay, (byte) 2),
+    EARCLIPPING(TriangulationMethod.Fetch::getEarClipping, (byte) 1),
     SEIDEL(TriangulationMethod.Fetch::getSeidel, (byte) 3);
 
     private final Supplier<TriangulationMethod> supplier;

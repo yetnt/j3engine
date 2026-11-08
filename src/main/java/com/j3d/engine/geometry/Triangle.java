@@ -4,6 +4,7 @@ import com.j3d.StaticConfig;
 import com.j3d.StaticRefs;
 import com.j3d.engine.math.matrix.Vector3;
 import com.j3d.engine.scene.SceneManager;
+import com.j3d.engine.scene.SceneObjectTags;
 import com.j3d.engine.scene.draw.RenderState;
 import com.j3d.engine.scene.draw.ViewType;
 import com.j3d.engine.scene.nodes.geometry.GObject;
@@ -13,13 +14,25 @@ import java.awt.*;
 import java.util.List;
 import java.util.UUID;
 
-public class Triangle implements Pure {
+public class Triangle implements Pure<Triangle> {
 
     private final Vector3 p1;
     private final Vector3 p2;
     private final Vector3 p3;
     private boolean isValid = true;
-    
+    private SceneObjectTags inheritedTags = new SceneObjectTags();
+
+    @Override
+    public Triangle inherit(SceneObjectTags tags) {
+        this.inheritedTags = tags;
+        return this;
+    }
+
+    @Override
+    public SceneObjectTags getInherited() {
+        return inheritedTags;
+    }
+
     private boolean doubleSided = false;
     
     public Triangle(Vector3 p1, Vector3 p2, Vector3 p3) {

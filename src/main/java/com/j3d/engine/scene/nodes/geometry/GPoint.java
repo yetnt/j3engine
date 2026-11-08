@@ -78,8 +78,9 @@ public final class GPoint extends GObject implements HasParents<GObject>, Decomp
      * @param v3 The position of this point.
      */
     public GPoint(Vector3 v3) {
-        StaticRefs.throwIfNull(StaticRefs.getSceneManager()).points.add(this);
         setPivot(v3);
+        if (isFake()) return;
+        StaticRefs.throwIfNull(StaticRefs.getSceneManager()).points.add(this);
         StaticRefs.throwIfNull(StaticRefs.getSceneManager()).hasNoParent(this);
         addProps();
     }
@@ -159,7 +160,7 @@ public final class GPoint extends GObject implements HasParents<GObject>, Decomp
     public void decompose() {
         if (renderState != null) renderState.invalidate();
         if (renderState == null || !renderState.isValid()) {
-            renderState = toPoint().toRenderState(this);
+            renderState = toPoint().inherit(getTags()).toRenderState(this);
         }
     }
 

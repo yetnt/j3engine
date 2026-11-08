@@ -12,6 +12,7 @@ import com.j3d.engine.scene.copy.InvalidCopyException;
 import com.j3d.engine.scene.draw.RenderState;
 import com.j3d.engine.scene.nodes.Thing;
 import com.j3d.engine.scene.nodes.geometry.base.DecomposeWhenDrawn;
+import com.j3d.engine.scene.nodes.geometry.base.GHasList;
 import com.j3d.engine.scene.nodes.geometry.base.HasParents;
 import com.j3d.gen.properties.Property;
 import com.j3d.jaiva.EngineObject;
@@ -23,7 +24,6 @@ import com.j3d.ui.dialog.Spinner;
 
 import java.util.*;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 /**
  * GLine represents, you guessed it, a line.
@@ -40,7 +40,9 @@ import java.util.stream.Stream;
  * @see GPoint
  * @see GTri
  */
-public final class GLine extends GObject implements HasParents<GTri>, IdempotentEventListener<GPointMovedEvent, Vector3>, DecomposeWhenDrawn<Segment> {
+public final class GLine extends GObject implements
+        HasParents<GTri>, IdempotentEventListener<GPointMovedEvent, Vector3>,
+        DecomposeWhenDrawn<Segment>, GHasList {
     /**
      * The startpoint of this line
      */
@@ -84,6 +86,7 @@ public final class GLine extends GObject implements HasParents<GTri>, Idempotent
         // set the pivot to the midpoint of the line
         setPivot(A.getPivot().add(B.getPivot()).div(2));
 
+        if (isFake()) return;
         A.attachListener(this);
         A.addParent(this);
         B.attachListener(this);
@@ -157,14 +160,10 @@ public final class GLine extends GObject implements HasParents<GTri>, Idempotent
                 " ]";
     }
 
-    /**
-     * Creates a stream of this line's points.
-     * @return A stream of GPoints
-     */
-    public Stream<GPoint> getPointStream() {
-        return Stream.of(pointA, pointB);
+    @Override
+    public ArrayList<GPoint> getPoints() {
+        return new ArrayList<>(List.of(pointA, pointB));
     }
-
 
     @Override
     public HashSet<GTri> getParents() {
@@ -305,7 +304,7 @@ public final class GLine extends GObject implements HasParents<GTri>, Idempotent
     public void decompose() {
         if (renderState != null) renderState.invalidate();
         if (renderState == null || !renderState.isValid()) {
-            renderState = toSegment().toRenderState(this);
+            renderState = toSegment().inherit(getTags()).toRenderState(this);
         }
     }
 

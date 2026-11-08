@@ -453,7 +453,7 @@ public final class EngineFrame extends javax.swing.JFrame {
         );
     }
 
-    private final int PF_VERSION = 3;
+    private final int PF_VERSION = 4;
 
     /**
      * Extracts all the file stuff like its path and name, logs the read
@@ -523,7 +523,7 @@ public final class EngineFrame extends javax.swing.JFrame {
                     return a;
                 },
                 (tb, i, completed) -> {
-                    if (!completed || (vers == 3 && LOADED_OLD)) {
+                    if (!completed || (vers == 4 && LOADED_OLD)) {
                         LOADED_OLD = false;
                         return;
                     }
@@ -533,7 +533,7 @@ public final class EngineFrame extends javax.swing.JFrame {
                     BiConsumer<Integer, ProjectFile> loadable = (currentV, convertTo) -> {
                         // just read the other version since this is being called.
                         StaticRefs.getLog().println(
-                                "An old Project File Version of version 2 was detected.");
+                                "An old Project File Version of version 3 was detected.");
                         readFileUsingVers(file, convertTo.getProtocolVersion());
                         LOADED_OLD = true;
                     };

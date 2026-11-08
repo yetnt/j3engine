@@ -85,8 +85,6 @@ public final class PF3 extends ProjectFile {
                 // CURVES
                 writeCurves(dos, curves);
 
-                // POLYLINES WILL GO HERE
-
                 // THINGS
                 writeThings(dos, things);
 

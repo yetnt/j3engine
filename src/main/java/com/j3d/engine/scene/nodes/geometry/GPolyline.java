@@ -9,6 +9,7 @@ import com.j3d.engine.scene.copy.CopyProperties;
 import com.j3d.engine.scene.copy.InvalidCopyException;
 import com.j3d.engine.scene.draw.RenderState;
 import com.j3d.engine.scene.nodes.geometry.base.DecomposeWhenDrawn;
+import com.j3d.engine.scene.nodes.geometry.base.GHasList;
 import com.j3d.gen.properties.Property;
 import com.j3d.jaiva.EngineObject;
 import com.j3d.jaiva.TypeConverter;
@@ -21,7 +22,9 @@ import java.util.ArrayList;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-public final class GPolyline extends GObject implements IdempotentEventListener<GPointMovedEvent, Vector3>, DecomposeWhenDrawn<Segment> {
+public final class GPolyline extends GObject implements
+        IdempotentEventListener<GPointMovedEvent, Vector3>, DecomposeWhenDrawn<Segment>,
+        GHasList {
 
     ArrayList<GPoint> points;
     private boolean deletedState = false;
@@ -114,7 +117,7 @@ public final class GPolyline extends GObject implements IdempotentEventListener<
         ArrayList<Segment> seg = new ArrayList<>();
         for (int i = 0; i < points.size()-1; i++) {
             seg.add(
-                    new Segment(points.get(i).getPivot(), points.get(i+1).getPivot())
+                    new Segment(points.get(i).getPivot(), points.get(i+1).getPivot()).inherit(getTags())
             );
         }
         return seg;

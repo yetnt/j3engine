@@ -22,7 +22,7 @@ import java.util.ArrayList;
  * @param <T> The specific Pure class this can be decomposed to.
  * @author Lehlogonolo Poole
  */
-public interface DecomposeWhenDrawn<T extends Pure> {
+public interface DecomposeWhenDrawn<T extends Pure<T>> {
     /**
      * The actual decomposition.
      * @implSpec Implementors need to have a field to store the render state, or otherwise

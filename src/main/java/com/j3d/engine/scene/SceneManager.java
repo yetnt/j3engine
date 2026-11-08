@@ -13,7 +13,9 @@ import com.j3d.engine.math.matrix.Vector3;
 import com.j3d.engine.react.history.History;
 import com.j3d.engine.scene.draw.SceneRenderer;
 import com.j3d.engine.scene.find.Finder;
+import com.j3d.engine.scene.nodes.CommonTags;
 import com.j3d.engine.scene.nodes.Thing;
+import com.j3d.engine.scene.nodes.geometry.GLine;
 import com.j3d.engine.scene.nodes.geometry.GObject;
 import com.j3d.engine.scene.nodes.geometry.GPoint;
 import com.j3d.engine.scene.nodes.geometry.GTri;
@@ -29,6 +31,9 @@ import java.awt.*;
 import java.util.*;
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * SceneManager is the class. The main class that handles the rendering of 3D objects onto a 2D screen.
@@ -103,77 +108,107 @@ public final class SceneManager {
 
     }
 
-    public void axisGrid(@NotNull Graphics2D g, Camera camera) {
+    public ArrayList<GObject> axisGrid() {
         int mult = Settings.sceneProperties.axisLength.getValue();
 
-        int start = (int) (50*mult);
+        int start = 50*mult;
         int jump = 10;
-        int amt = (int) (10*mult);
+        int amt = 10*mult;
 
         Vector3 vXA = new Vector3(-start, 0, -start);
         Vector3 vXB = new Vector3(-start, 0, start);
         Vector3 vZA = new Vector3(-start, 0, -start);
         Vector3 vZB = new Vector3(start, 0, -start);
-        g.setColor(
+        Color c =
                 new Color(
                         J3DTheme.TEXT_PRIMARY.color().getRed(),
                         J3DTheme.TEXT_PRIMARY.color().getBlue(),
                         J3DTheme.TEXT_PRIMARY.color().getGreen(),
                         140
-                )
-        );
+                );
+        ArrayList<GObject> objects = new ArrayList<>();
         for (int i = 0; i <= amt; i++) {
-            this.drawLine3D(
-                    g,
-                    vXA.add(Vector3.acrossX(i * jump)),
-                    vXB.add(Vector3.acrossX(i * jump)),
-                    camera
-            );
-            this.drawLine3D(
-                    g,
-                    vZA.add(Vector3.acrossZ(i * jump)),
-                    vZB.add(Vector3.acrossZ(i * jump)),
-                    camera
-            );
+            GPoint a = new GPoint(vXA.add(Vector3.acrossX(i * jump)));
+            GPoint b = new GPoint(vXB.add(Vector3.acrossX(i * jump)));
+            GLine ab = new GLine(a, b);
+            ab.setColour(c);
+            GPoint x = new GPoint(vZA.add(Vector3.acrossZ(i * jump)));
+            GPoint z = new GPoint(vZB.add(Vector3.acrossZ(i * jump)));
+            GLine xz =  new GLine(x, z);
+            xz.setColour(c);
+
+            objects.add(xz);
+            objects.add(ab);
+            objects.add(a);
+            objects.add(b);
+            objects.add(x);
+            objects.add(z);
         }
+
+        objects.forEach(obj -> obj.tag(CommonTags.UNSELECTABLE, SceneManager.class, true));
+
+        return objects;
     }
 
 
     /**
      * Draws the 3D Cartesian axes (X, Y, Z) in the scene, relative to the camera's position.
      * The length of the axes is scaled based on the camera's distance from the origin.
-     * @param g The Graphics2D object to draw on.
      * @param camera The camera instance used for perspective transformation.
      */
-    public void axis(@NotNull Graphics2D g, Camera camera) {
+    public ArrayList<GObject> axis(Camera camera) {
 //        double axisLength = camera.getPosition().magnitude() * 0.9;
         double axisLength = 100;
         int axisOffset = 2;
-        Stroke s = g.getStroke();
         Vector3 origin = new Vector3(0, 0, 0);
         Vector3 offset = new Vector3(0, 0, 0);
 
-        g.setStroke(new BasicStroke(2));
-        g.setColor(J3DTheme.TEXT_PRIMARY.color());
-        g.setColor(Color.RED);
-        this.drawLine3D(g,
-                origin.add(offset).sub(new Vector3(100, 0, 0)),
-                origin.add(new Vector3(axisLength, 0, 0)),
-                camera);
-        this.drawText3D(g, origin.add(new Vector3(axisLength+axisOffset, 0, 0)), "X+", camera);
+        ArrayList<GLine> lines = new ArrayList<>();
+        ArrayList<GPoint> points1 = new ArrayList<>();
 
-        g.setColor(Color.GREEN);
-        this.drawLine3D(g, origin.add(offset).sub(new Vector3(0, 100, 0)),
-                origin.add(new Vector3(0, axisLength, 0)),
-                camera);
-        this.drawText3D(g, origin.add(new Vector3(0, axisLength+axisOffset, 0)), "Y+", camera);
+        GPoint A = new GPoint(origin.add(offset).sub(new Vector3(100, 0, 0)));
+        GPoint B = new GPoint(origin.add(new Vector3(axisLength, 0, 0)));
+        GLine XLine = new GLine(A, B);
+        points1.add(A);
+        points1.add(B);
+        lines.add(XLine);
+        XLine.setColour(Color.RED);
+        XLine.getTags().put(CommonTags.RENDERER_POST_DRAW, SceneManager.class,
+                (Consumer<Graphics2D>) (g2) -> this.drawText3D(g2, origin.add(new Vector3(axisLength+axisOffset, 0, 0)), "X+", camera)
+        );
 
-        g.setColor(Color.BLUE);
-        this.drawLine3D(g, origin.add(offset).sub(new Vector3(0, 0, 100)),
-                origin.add(new Vector3(0, 0, axisLength)),
-                camera);
-        this.drawText3D(g, origin.add(new Vector3(0, 0, axisLength+axisOffset)), "Z+", camera);
-        g.setStroke(s);
+        GPoint C = new GPoint(origin.add(offset).sub(new Vector3(0, 100, 0)));
+        GPoint D = new GPoint(origin.add(new Vector3(0, axisLength, 0)));
+        GLine YLine = new GLine(C, D);
+        points1.add(C);
+        points1.add(D);
+        lines.add(YLine);
+        YLine.setColour(Color.GREEN);
+        YLine.getTags().put(CommonTags.RENDERER_POST_DRAW, SceneManager.class,
+                (Consumer<Graphics2D>) (g2) -> this.drawText3D(g2, origin.add(new Vector3(0, axisLength+axisOffset, 0)), "Y+", camera)
+        );
+
+        GPoint E = new GPoint(origin.add(offset).sub(new Vector3(0, 0, 100)));
+        GPoint F = new GPoint(origin.add(new Vector3(0, 0, axisLength)));
+        GLine ZLine = new GLine(E, F);
+        points1.add(E);
+        points1.add(F);
+        lines.add(ZLine);
+        ZLine.setColour(Color.BLUE);
+        ZLine.getTags().put(CommonTags.RENDERER_POST_DRAW, SceneManager.class,
+                (Consumer<Graphics2D>) (g2) -> this.drawText3D(g2, origin.add(new Vector3(0, 0, axisLength+axisOffset)), "Z+", camera)
+        );
+
+        return Stream.of(
+                lines.stream()
+                        .peek(obj -> obj.tag(CommonTags.RENDERER_STROKE_SIZE, SceneManager.class, 2)),
+                        points1.stream()
+                )
+                .flatMap(Function.identity())
+                .map(GObject.class::cast)
+                .peek(obj ->
+                        obj.tag(CommonTags.UNSELECTABLE, SceneManager.class, true)
+                ).collect(Collectors.toCollection(ArrayList::new));
     }
 
     public void drawLine3D(@NotNull Graphics2D g, @NotNull Vector3 start, @NotNull Vector3 end, @NotNull Camera cam) {

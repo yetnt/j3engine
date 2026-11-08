@@ -1,6 +1,8 @@
 package com.j3d.engine.geometry;
 
+import com.j3d.StaticRefs;
 import com.j3d.engine.math.matrix.Vector3;
+import com.j3d.engine.scene.SceneObjectTags;
 import com.j3d.engine.scene.draw.RenderState;
 import com.j3d.engine.scene.nodes.geometry.GObject;
 import org.jetbrains.annotations.NotNull;
@@ -11,11 +13,24 @@ import java.util.function.Consumer;
 
 import static com.j3d.StaticRefs.getCamera;
 
-public class Segment implements Pure {
+public class Segment implements Pure<Segment> {
 
     private Vector3 start;
     private Vector3 end;
     private boolean isValid = true;
+
+    private SceneObjectTags inheritedTags = new SceneObjectTags();
+
+    @Override
+    public Segment inherit(SceneObjectTags tags) {
+        this.inheritedTags = tags;
+        return this;
+    }
+
+    @Override
+    public SceneObjectTags getInherited() {
+        return inheritedTags;
+    }
 
     public Segment(Vector3 start, Vector3 end) {
         this.start = start;
@@ -44,11 +59,10 @@ public class Segment implements Pure {
     @Override
     public RenderState<Segment, GObject> toRenderState(GObject parent) {
         Consumer<Graphics2D> swingDraw = (graphics2D) -> {
-            graphics2D.drawLine(
-                    start.toPoint(getCamera()).toScreen().x,
-                    start.toPoint(getCamera()).toScreen().y,
-                    end.toPoint(getCamera()).toScreen().x,
-                    end.toPoint(getCamera()).toScreen().y
+            StaticRefs.throwIfNull(StaticRefs.getSceneManager()).drawLine3D(
+                    graphics2D,
+                    start, end,
+                    StaticRefs.getCamera()
             );
         };
         RenderState<Segment, GObject> rs = Pure.super.toRenderState(parent);
