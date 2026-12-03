@@ -9,7 +9,7 @@ import com.j3d.jaiva.JaivaRunException;
 import com.j3d.jaiva.TypeConverter;
 import com.j3d.ui.SafeJLabel;
 import com.jaiva.errors.JaivaException;
-import com.yetnt.utils.builders.AnsiColour;
+import io.github.yetnt.utils.builders.AnsiColour;
 import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;

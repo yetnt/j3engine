@@ -9,7 +9,7 @@ import com.j3d.engine.scene.nodes.geometry.GObject;
 import com.j3d.engine.scene.nodes.geometry.GObjectRegistry;
 import com.j3d.gen.properties.Property;
 import com.j3d.ui.theme.J3DTheme;
-import com.yetnt.utils.tuple.Pair;
+import io.github.yetnt.utils.tuple.Pair;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

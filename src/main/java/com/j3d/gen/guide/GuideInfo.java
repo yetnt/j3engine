@@ -4,7 +4,7 @@ import com.j3d.StaticRefs;
 import com.j3d.engine.react.events.*;
 import com.j3d.engine.react.events.payloads.GuideInfoClosingPayload;
 import com.j3d.ui.theme.J3DTheme;
-import com.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.builders.InlineHTML;
 import org.intellij.lang.annotations.MagicConstant;
 import org.jetbrains.annotations.NotNull;
 

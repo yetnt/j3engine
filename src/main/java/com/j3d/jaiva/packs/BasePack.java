@@ -13,7 +13,7 @@ import com.jaiva.interpreter.libs.annotation.Exports;
 import com.jaiva.interpreter.libs.annotation.PublicLibrary;
 import com.jaiva.interpreter.symbol.BaseFunction;
 import com.jaiva.interpreter.symbol.CallProperties;
-import com.yetnt.utils.tuple.Triple;
+import io.github.yetnt.utils.tuple.Triple;
 
 import java.awt.*;
 import java.util.ArrayList;

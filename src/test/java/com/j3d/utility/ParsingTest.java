@@ -1,8 +1,8 @@
 package com.j3d.utility;
 
-import com.yetnt.utils.builders.InlineHTML;
-import com.yetnt.utils.tuple.Pair;
-import com.yetnt.utils.tuple.SamePair;
+import io.github.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.tuple.Pair;
+import io.github.yetnt.utils.tuple.SamePair;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

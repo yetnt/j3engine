@@ -9,7 +9,7 @@ import com.j3d.engine.react.events.payloads.ReactivePointInvalidatedPayload;
 import com.j3d.engine.scene.nodes.geometry.GObject;
 import com.j3d.engine.scene.nodes.geometry.GPoint;
 import com.j3d.ui.theme.J3DTheme;
-import com.yetnt.utils.qol.Colours;
+import io.github.yetnt.utils.qol.Colours;
 
 import java.awt.*;
 import java.util.ArrayList;

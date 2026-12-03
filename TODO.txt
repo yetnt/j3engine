@@ -4,7 +4,7 @@ TO-DO: (Refactoring draw and ordering ipeline)
 2. [DONE] Change queue to ArrayList
 3. [DONE] make a base class for the queue that extends ArrayList so when tris are added they're immediately sorted by whatever method
 4. [DONE] Update GTri to draw lines itself and updatesd Gline to draw points itself. Essentialy GTri.draw calls GLine.draw and calls GPoint.draw.
-5. implement bucket sorting
+5. [IGNORED] implement bucket sorting
 6. [DONE] try z depth buffer too
 7. [DONE] Backface culling (for each method)
 8. [DONE] Debug radio buttons to toggle backface culling on or off
@@ -12,7 +12,7 @@ TO-DO: (Refactoring draw and ordering ipeline)
 
 Future ToDo (Important)
 
-1. (CURRENT) UI
+1. [DONE?] UI
 2. [DONE] implement matrix math and hence fix getForward and hence make W and other keys move along the forward vector and not the world
 3. [DONE] "transform" command handles (scale, rotate, translate handles, projection and math, ties into 2)
 4. A/B Testing with a hook class that asks the user if the program did the right thing. (Should probably call Main.main())
@@ -21,7 +21,7 @@ Future ToDo (Important)
 7. [DONe] Via Main.main() open a file directly and skip the login/signup panel. (the only way to access the app in an unlogged-in state)
 8. [DONE] Settings Frame
 9. (CURRENT) Help docs
-10. Macros
+10. [DONE] Macros
 11. [DONE] Access DB Integration and usage (ties to 6 and 7)
 12. [DONE] "orbit" command, which makes use of MouseOwner and allows panning the camera rotation.
 13. [DONE] Colour to Db integeration via Phase 1 documentation
@@ -35,12 +35,12 @@ Future ToDo (optional, these are more convenience and nice-to-have. might implem
 
 1. [BEZIER CURVES DONE] Spheres and curves (Bezier curves and splines)
 2. [DONE] Layer/Thing hiding
-3. Textures and importing pictures
+3. Textures and importing pictures (maybe not textures....)
 4. [DONE] Undo/Redo
-5. import/export obj
+5. [IMPORT DONE] import/export obj
 
 Futher down ToDo list (Abosoltuely only after PAT)
-1. Scripting with Jaiva (macros or custom commands)
+1. [TESTING] Scripting with Jaiva (macros or custom commands)
 2. Jar plugins (more bare bones and lightweight API, just use engine internals)
 
 Far Down Wishlist (Will probably never do)

@@ -15,8 +15,8 @@ import com.jaiva.interpreter.symbol.Symbol;
 import com.jaiva.tokenizer.jdoc.JDoc;
 import com.jaiva.tokenizer.jdoc.JDocBuilder;
 import com.jaiva.tokenizer.tokens.Token;
-import com.yetnt.utils.functional.function.ThrowableTriFunction;
-import com.yetnt.utils.functional.function.TriFunction;
+import io.github.yetnt.utils.functional.function.ThrowableTriFunction;
+import io.github.yetnt.utils.functional.function.TriFunction;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 

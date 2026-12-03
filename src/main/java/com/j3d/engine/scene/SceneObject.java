@@ -5,7 +5,7 @@ import com.j3d.engine.scene.nodes.geometry.*;
 import com.j3d.engine.scene.nodes.layer.Layer;
 import com.j3d.gen.properties.HasProperties;
 import com.j3d.jaiva.EngineObject;
-import com.yetnt.utils.tuple.Pair;
+import io.github.yetnt.utils.tuple.Pair;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;

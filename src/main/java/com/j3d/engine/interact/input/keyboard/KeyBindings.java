@@ -5,7 +5,7 @@ import com.j3d.StaticRefs;
 import com.j3d.engine.interact.selection.SelectionUI;
 import com.j3d.engine.interact.selection.SelectionUtils;
 import com.j3d.ui.engine.EngineFrame;
-import com.yetnt.utils.tuple.Pair;
+import io.github.yetnt.utils.tuple.Pair;
 import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;

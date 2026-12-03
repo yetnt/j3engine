@@ -17,10 +17,10 @@ import com.j3d.engine.scene.SceneManager;
 import com.j3d.engine.scene.find.FindResult;
 import com.j3d.engine.scene.find.Finder;
 import com.j3d.engine.scene.nodes.geometry.GPoint;
-import com.j3d.ui.engine.floating.grid2d.Grid;
+import com.j3d.ui.engine.floating.grid2d.DrawablePanel;
 import com.j3d.ui.engine.floating.grid2d.Grid2DPanel;
 import com.j3d.ui.theme.J3DTheme;
-import com.yetnt.utils.tuple.SamePair;
+import io.github.yetnt.utils.tuple.SamePair;
 
 import java.awt.*;
 import java.awt.event.ComponentAdapter;
@@ -145,7 +145,7 @@ public class GridManager implements EventListener {
      */
     private void init() {
         SceneManager sm = StaticRefs.throwIfNull(StaticRefs.getSceneManager());
-        ((Grid)panel.getDrawPanel()).setConsumer((g) -> {
+        ((DrawablePanel)panel.getDrawPanel()).setConsumer((g) -> {
             // Draw the origin point
             ConversionWithOffset props = new ConversionWithOffset(
                     panel.getScale(),

@@ -2,8 +2,8 @@ package com.j3d.utility;
 
 import com.j3d.engine.interact.cmd.CommandParser;
 import com.j3d.engine.interact.cmd.args.TaggedArgUtil;
-import com.yetnt.utils.tuple.Pair;
-import com.yetnt.utils.tuple.SamePair;
+import io.github.yetnt.utils.tuple.Pair;
+import io.github.yetnt.utils.tuple.SamePair;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 

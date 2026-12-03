@@ -7,7 +7,7 @@ import com.j3d.engine.scene.SceneManager;
 import com.j3d.engine.scene.SceneObjectTags;
 import com.j3d.engine.scene.nodes.CommonTags;
 import com.j3d.engine.scene.nodes.geometry.GObject;
-import com.yetnt.utils.collection.HashMultiMap;
+import io.github.yetnt.utils.collection.HashMultiMap;
 
 import java.awt.*;
 import java.util.Map;

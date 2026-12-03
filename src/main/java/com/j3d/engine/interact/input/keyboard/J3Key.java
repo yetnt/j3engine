@@ -1,6 +1,6 @@
 package com.j3d.engine.interact.input.keyboard;
 
-import com.yetnt.utils.tuple.Pair;
+import io.github.yetnt.utils.tuple.Pair;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

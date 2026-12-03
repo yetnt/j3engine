@@ -30,7 +30,7 @@ import com.j3d.gen.settings.Settings;
 import com.j3d.ui.SafeJLabel;
 import com.j3d.ui.engine.EngineFrame;
 import com.j3d.ui.theme.J3DTheme;
-import com.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.builders.InlineHTML;
 import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;

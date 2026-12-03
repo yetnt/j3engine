@@ -7,7 +7,7 @@ import com.j3d.engine.math.ScreenPoint;
 import com.j3d.engine.react.events.EventPayload;
 import com.j3d.engine.react.events.EventType;
 import com.j3d.engine.scene.nodes.geometry.GObject;
-import com.yetnt.utils.tuple.SamePair;
+import io.github.yetnt.utils.tuple.SamePair;
 
 import java.util.HashSet;
 

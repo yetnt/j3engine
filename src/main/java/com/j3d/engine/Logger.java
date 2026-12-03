@@ -7,7 +7,7 @@ import com.j3d.errors.severity.J3DFatal;
 import com.j3d.errors.severity.J3DInfo;
 import com.j3d.errors.severity.J3DMild;
 import com.j3d.errors.severity.J3DWarning;
-import com.yetnt.utils.builders.AnsiColour;
+import io.github.yetnt.utils.builders.AnsiColour;
 import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;

@@ -16,7 +16,7 @@ import com.j3d.jaiva.EngineObject;
 import com.j3d.jaiva.TypeConverter;
 import com.j3d.jaiva.packs.getters.GettersPack;
 import com.j3d.jaiva.packs.getters.J3DGetterException;
-import com.yetnt.utils.tuple.SamePair;
+import io.github.yetnt.utils.tuple.SamePair;
 import org.jetbrains.annotations.NotNull;
 
 import java.awt.*;

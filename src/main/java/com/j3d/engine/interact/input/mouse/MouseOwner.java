@@ -7,7 +7,7 @@ import com.j3d.engine.interact.selection.SelectionMouseOwner;
 import com.j3d.engine.math.ScreenPoint;
 import com.j3d.engine.react.events.*;
 import com.j3d.ui.engine.EngineFrame;
-import com.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.builders.InlineHTML;
 import org.jetbrains.annotations.NotNull;
 
 import java.awt.*;

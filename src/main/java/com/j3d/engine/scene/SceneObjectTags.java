@@ -1,9 +1,9 @@
 package com.j3d.engine.scene;
 
-import com.yetnt.utils.builders.SimpleJSON;
-import com.yetnt.utils.builders.ToJSON;
-import com.yetnt.utils.collection.HashMultiMap;
-import com.yetnt.utils.tuple.Pair;
+import io.github.yetnt.utils.builders.SimpleJSON;
+import io.github.yetnt.utils.builders.ToJSON;
+import io.github.yetnt.utils.collection.HashMultiMap;
+import io.github.yetnt.utils.tuple.Pair;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;

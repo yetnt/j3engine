@@ -90,7 +90,7 @@
  *         <li>
  *             {@link com.j3d.engine.interact.cmd.base.PreCommandExecution} an interface that allows a command to define logic
  *             that has to first pass before the command can continue execution. These are usually called
- *             "conditions" and live within {@link com.j3d.engine.interact.cmd.base.conditions}. These conditions
+ *             "conditions" and live within {@link com.j3d.engine.interact.cmd.base}. These conditions
  *             are usually stored within the command itself via composition, and only run within the own command's
  *             {@link com.j3d.engine.interact.cmd.base.Command#run(com.j3d.engine.interact.cmd.Invoker, com.j3d.ui.SafeJLabel, String, Object[], java.util.ArrayList)}.
  *             These conditions work by using {@link com.j3d.engine.react.events.EventEmitter} to continue

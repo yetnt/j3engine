@@ -30,6 +30,7 @@ import com.j3d.ui.engine.EngineFrame;
 import com.j3d.ui.engine.FloatingPanel;
 import com.j3d.ui.engine.J3DPanel;
 import com.j3d.ui.engine.floating.DebugPanel;
+import com.j3d.ui.engine.floating.graph.GraphPanel;
 import com.j3d.ui.engine.floating.grid2d.Grid2DPanel;
 import com.j3d.ui.engine.floating.properties.PropertiesPanel;
 import com.j3d.ui.engine.floating.tree.LayerTree;
@@ -54,7 +55,7 @@ import java.net.URL;
  * </p>
  * @author Lehlogonolo Poole
  */
-public abstract class StaticRefs {
+public final class StaticRefs {
 
     @Contract("null -> fail")
     public static <T> T throwIfNull(@Nullable T input) {
@@ -287,6 +288,16 @@ public abstract class StaticRefs {
         return grid2DPanel;
     }
 
+    private static GraphPanel graphPanel;
+    @NotNull
+    public static GraphPanel getGraphPanel() {
+        if (graphPanel == null)
+            graphPanel = new GraphPanel();
+
+        return graphPanel;
+    }
+
+
     /**
      * The Logger Instance, which simply encapsulates the logging to the {@link DebugPanel#logTextArea}
      * and to the output file defined by  {@link LogFile} within {@link EngineFiles}.
@@ -414,10 +425,9 @@ public abstract class StaticRefs {
         // clear lazily instantiayed stuff.
         debugPanel = null;
         propertiesPanel = null;
-        projectFileV1 = null;
-        projectFileV2 = null;
         layerTree = null;
         grid2DPanel = null;
+        graphPanel = null;
 //        engineFiles = null;   // Engine files should preferably not be remade.
         settings = null;      // Settings are always made on the fly.
 //        docsProvider = null;

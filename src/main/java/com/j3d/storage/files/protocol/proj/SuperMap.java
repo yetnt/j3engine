@@ -1,8 +1,8 @@
 package com.j3d.storage.files.protocol.proj;
 
 import com.j3d.engine.scene.nodes.geometry.GObject;
-import com.yetnt.utils.collection.HashMultiMap;
-import com.yetnt.utils.tuple.Pair;
+import io.github.yetnt.utils.collection.HashMultiMap;
+import io.github.yetnt.utils.tuple.Pair;
 
 import java.util.ArrayList;
 import java.util.HashMap;

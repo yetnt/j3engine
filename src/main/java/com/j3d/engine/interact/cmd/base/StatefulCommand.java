@@ -6,7 +6,7 @@ import com.j3d.engine.interact.input.keyboard.J3Key;
 import com.j3d.engine.interact.selection.SelectionManager;
 import com.j3d.ui.SafeJLabel;
 import com.j3d.ui.theme.J3DTheme;
-import com.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.builders.InlineHTML;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

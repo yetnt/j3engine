@@ -6,12 +6,12 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.function.Consumer;
 
-public class Grid extends JPanel {
+public class DrawablePanel extends JPanel {
 
     Consumer<Graphics2D> consumer = (g) -> {
     };
 
-    public Grid() {
+    public DrawablePanel() {
         super();
     }
 

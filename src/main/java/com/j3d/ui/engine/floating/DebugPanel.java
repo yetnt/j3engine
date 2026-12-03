@@ -19,7 +19,7 @@ import com.j3d.ui.engine.EngineFrame;
 import com.j3d.ui.engine.FloatingPanel;
 import com.j3d.ui.theme.J3DTheme;
 import com.j3d.ui.theme.swing.J3DScrollBarUI;
-import com.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.builders.InlineHTML;
 
 import javax.swing.*;
 import java.awt.*;

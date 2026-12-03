@@ -7,7 +7,7 @@ package com.j3d.ui.settings.popouts.theme;
 import com.j3d.ui.theme.J3DTheme;
 import com.j3d.ui.theme.ThemeEntry;
 import com.j3d.ui.theme.ThemeKey;
-import com.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.builders.InlineHTML;
 
 import javax.swing.*;
 import java.awt.*;

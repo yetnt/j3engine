@@ -17,8 +17,8 @@ import com.j3d.ui.engine.EngineFrame;
 import com.j3d.ui.theme.J3DTheme;
 import com.j3d.ui.theme.cursors.CursorManager;
 import com.j3d.ui.theme.cursors.CursorNames;
-import com.yetnt.utils.builders.InlineHTML;
-import com.yetnt.utils.tuple.Pair;
+import io.github.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.tuple.Pair;
 import org.jetbrains.annotations.NotNull;
 
 import java.awt.event.KeyEvent;

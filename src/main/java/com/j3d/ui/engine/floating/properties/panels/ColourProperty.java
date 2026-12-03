@@ -8,7 +8,7 @@ import com.j3d.StaticRefs;
 import com.j3d.engine.interact.cmd.CommandsManager;
 import com.j3d.gen.properties.Property;
 import com.j3d.ui.theme.J3DTheme;
-import com.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.builders.InlineHTML;
 
 import javax.swing.*;
 import java.awt.*;

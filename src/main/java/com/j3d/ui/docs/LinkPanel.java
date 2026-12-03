@@ -10,9 +10,9 @@ import com.j3d.gen.docs.Documentation;
 import com.j3d.gen.docs.reader.tokens.TLink;
 import com.j3d.ui.theme.J3DTheme;
 import com.j3d.utility.Parsing;
-import com.yetnt.utils.builders.InlineHTML;
-import com.yetnt.utils.io.JarPath;
-import com.yetnt.utils.tuple.Pair;
+import io.github.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.io.JarPath;
+import io.github.yetnt.utils.tuple.Pair;
 
 import java.awt.*;
 import java.nio.file.Path;

@@ -41,6 +41,7 @@ public abstract class ButtonsRegistry {
         spacer();
         debugPanel();
         grid();
+        graph();
     }
 
     private static void newBtns() {
@@ -129,6 +130,14 @@ public abstract class ButtonsRegistry {
                 ,e -> {
             StaticRefs.getGrid2DPanel().toggleHidden();
         });
+    }
+
+    private static void graph() {
+        register("Scene Graph",
+                "Visualize object dependencies"
+                ,e -> {
+                    StaticRefs.getGraphPanel().toggleHidden();
+                });
     }
 
     private static void debugPanel() {

@@ -14,9 +14,9 @@ import com.j3d.engine.scene.nodes.geometry.GTri;
 import com.j3d.ui.SafeJLabel;
 import com.j3d.ui.engine.CommandPalette;
 import com.j3d.utility.Parsing;
-import com.yetnt.utils.builders.InlineHTML;
-import com.yetnt.utils.functional.consumer.QuadConsumer;
-import com.yetnt.utils.tuple.SamePair;
+import io.github.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.functional.consumer.QuadConsumer;
+import io.github.yetnt.utils.tuple.SamePair;
 import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;

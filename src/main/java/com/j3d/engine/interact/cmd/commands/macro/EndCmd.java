@@ -7,7 +7,7 @@ import com.j3d.engine.interact.cmd.args.TaggedArgValue;
 import com.j3d.engine.interact.macros.Macro;
 import com.j3d.engine.interact.macros.MacroRecorder;
 import com.j3d.ui.SafeJLabel;
-import com.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.builders.InlineHTML;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;

@@ -3,7 +3,7 @@ package com.j3d.engine.interact.cmd.base;
 import com.j3d.engine.react.events.EventEmitterInterface;
 import com.j3d.engine.react.events.EventReactor;
 import com.j3d.ui.SafeJLabel;
-import com.yetnt.utils.tuple.SamePair;
+import io.github.yetnt.utils.tuple.SamePair;
 
 import java.util.function.Supplier;
 

@@ -45,7 +45,7 @@ import com.j3d.ui.settings.PreferencesFrame;
 import com.j3d.ui.theme.J3DTheme;
 import com.j3d.ui.theme.cursors.CursorManager;
 import com.j3d.ui.theme.cursors.CursorNames;
-import com.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.builders.InlineHTML;
 import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;

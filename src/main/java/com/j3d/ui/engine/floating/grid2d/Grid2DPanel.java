@@ -21,10 +21,10 @@ import com.j3d.gen.grid.Point;
 import com.j3d.ui.engine.EngineFrame;
 import com.j3d.ui.engine.FloatingPanel;
 import com.j3d.ui.theme.J3DTheme;
-import com.yetnt.utils.builders.InlineHTML;
-import com.yetnt.utils.functional.function.QuadFunction;
-import com.yetnt.utils.tuple.MutablePair;
-import com.yetnt.utils.tuple.Triple;
+import io.github.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.functional.function.QuadFunction;
+import io.github.yetnt.utils.tuple.MutablePair;
+import io.github.yetnt.utils.tuple.Triple;
 
 import javax.swing.*;
 import javax.swing.event.ChangeListener;
@@ -220,8 +220,8 @@ public class Grid2DPanel extends javax.swing.JPanel {
         floatingPanel.toggleHidden();
     }
 
-    public Grid getGrid() {
-        return (Grid) drawPanel;
+    public DrawablePanel getGrid() {
+        return (DrawablePanel) drawPanel;
     }
 
     public UUID getOverlapId() {
@@ -381,9 +381,9 @@ public class Grid2DPanel extends javax.swing.JPanel {
         Triple<JSpinner> sp = spinnerMap.get(spinnerIdentifier);
         if (sp == null) return;
 
-        sp.v1().setValue(v.getX());
-        sp.v2().setValue(v.getY());
-        sp.v3().setValue(v.getZ());
+        sp.first().setValue(v.getX());
+        sp.second().setValue(v.getY());
+        sp.third().setValue(v.getZ());
 
         log("Set " + spinnerIdentifier.name().toLowerCase() + " vector to " + v.toCommandPaletteString() + ".");
     }
@@ -419,7 +419,7 @@ public class Grid2DPanel extends javax.swing.JPanel {
         logLbl = new javax.swing.JLabel();
         normalizeV1Btn = new javax.swing.JButton();
         normalizeV2Btn = new javax.swing.JButton();
-        drawPanel = new Grid();
+        drawPanel = new DrawablePanel();
 
         setLayout(new java.awt.BorderLayout());
 

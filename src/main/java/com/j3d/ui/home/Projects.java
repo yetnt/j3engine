@@ -14,7 +14,7 @@ import com.j3d.storage.files.util.ProjectImagePair;
 import com.j3d.ui.theme.J3DTheme;
 import com.j3d.ui.theme.swing.J3DScrollBarUI;
 import com.j3d.utility.ImageUtils;
-import com.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.builders.InlineHTML;
 
 import javax.imageio.IIOException;
 import javax.swing.*;

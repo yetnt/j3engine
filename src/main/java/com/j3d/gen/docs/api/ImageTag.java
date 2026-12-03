@@ -6,7 +6,7 @@ import com.j3d.gen.docs.DocsGenException;
 import com.j3d.gen.docs.ImgGenException;
 import com.j3d.gen.docs.reader.tokens.wrappers.HTMLTags;
 import com.j3d.gen.docs.reader.tokens.wrappers.TWhtmlTag;
-import com.yetnt.utils.io.JarPath;
+import io.github.yetnt.utils.io.JarPath;
 
 import javax.swing.*;
 import java.io.File;

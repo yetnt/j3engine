@@ -46,7 +46,8 @@ public class ToggleCmd extends Subcommand {
             "history", "h",
             "debug", "dbg", "d",
             "properties", "prop", "p",
-            "grid2d", "grid", "g");
+            "grid2d", "grid", "g",
+            "graph", "gr");
 
     public ToggleCmd() {
         super("toggle", "Toggles a floating panel to be visible or hidden.");
@@ -73,6 +74,8 @@ public class ToggleCmd extends Subcommand {
                 StaticRefs.getPropertiesPanel().toggleHidden();
             case "g", "grid", "grid2d" ->
                     StaticRefs.getGrid2DPanel().toggleHidden();
+            case "graph", "gr" ->
+                StaticRefs.getGraphPanel().toggleHidden();
         }
 
     }

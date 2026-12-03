@@ -19,7 +19,7 @@ import java.io.File;
  *
  * @author ACER
  */
-public class Startup {
+public final class Startup {
     public static Runnable runnable = () -> {
         Projects frame = new Projects();
         frame.setVisible(true);
@@ -60,7 +60,7 @@ public class Startup {
             EngineFrame e = switch (o) {
                 case File f -> new EngineFrame(f);
                 case Artefact b -> new EngineFrame(b, showTutorial);
-                case Boolean a -> new EngineFrame(() -> {}, showTutorial);
+                case Boolean _ -> new EngineFrame(() -> {}, showTutorial);
                 default -> throw new IllegalStateException("Unexpected value: " + o);
             };
             e.setResizable(true);

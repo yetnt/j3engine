@@ -3,7 +3,7 @@ package com.j3d.engine.scene.copy;
 import com.j3d.StaticRefs;
 import com.j3d.engine.math.matrix.Vector3;
 import com.j3d.engine.scene.nodes.geometry.*;
-import com.yetnt.utils.tuple.Pair;
+import io.github.yetnt.utils.tuple.Pair;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.function.Executable;
 import testframework.J3DTest;

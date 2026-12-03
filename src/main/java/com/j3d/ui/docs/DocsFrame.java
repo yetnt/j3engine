@@ -15,9 +15,9 @@ import com.j3d.gen.docs.reader.tokens.wrappers.*;
 import com.j3d.ui.theme.J3DTheme;
 import com.j3d.ui.theme.swing.J3DScrollBarUI;
 import com.j3d.ui.theme.swing.J3DTreeCellRenderer;
-import com.yetnt.utils.builders.InlineHTML;
-import com.yetnt.utils.io.JarPath;
-import com.yetnt.utils.tuple.Pair;
+import io.github.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.io.JarPath;
+import io.github.yetnt.utils.tuple.Pair;
 
 import javax.swing.*;
 import javax.swing.plaf.basic.BasicTreeUI;

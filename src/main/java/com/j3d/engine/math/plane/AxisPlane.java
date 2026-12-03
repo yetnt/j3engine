@@ -2,7 +2,7 @@ package com.j3d.engine.math.plane;
 
 import com.j3d.engine.math.CartesianPoint;
 import com.j3d.engine.math.matrix.Vector3;
-import com.yetnt.utils.tuple.SamePair;
+import io.github.yetnt.utils.tuple.SamePair;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 

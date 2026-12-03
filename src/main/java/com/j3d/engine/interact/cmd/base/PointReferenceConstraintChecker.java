@@ -8,7 +8,7 @@ import com.j3d.engine.react.events.EventType;
 import com.j3d.engine.react.events.payloads.EmittedErrorEventPayload;
 import com.j3d.engine.scene.nodes.geometry.GPoint;
 import com.j3d.errors.J3DError;
-import com.yetnt.utils.functional.consumer.ThrowableConsumer;
+import io.github.yetnt.utils.functional.consumer.ThrowableConsumer;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;

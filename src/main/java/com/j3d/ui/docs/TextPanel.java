@@ -12,8 +12,8 @@ import com.j3d.ui.theme.J3DTheme;
 import com.j3d.ui.theme.updator.Locator;
 import com.j3d.utility.ClipboardUtil;
 import com.j3d.utility.Parsing;
-import com.yetnt.utils.builders.InlineHTML;
-import com.yetnt.utils.io.JarPath;
+import io.github.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.io.JarPath;
 
 import javax.swing.*;
 import java.awt.*;

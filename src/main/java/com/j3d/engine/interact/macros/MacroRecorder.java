@@ -11,7 +11,7 @@ import com.j3d.engine.react.events.EventType;
 import com.j3d.engine.react.events.payloads.CameraUpdatedEventPayload;
 import com.j3d.engine.react.events.payloads.CommandFiredPayload;
 import com.j3d.engine.react.events.payloads.SelectionEventPayload;
-import com.yetnt.utils.tuple.SamePair;
+import io.github.yetnt.utils.tuple.SamePair;
 
 import java.util.ArrayList;
 

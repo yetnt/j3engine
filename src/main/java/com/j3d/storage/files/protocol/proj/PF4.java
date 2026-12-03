@@ -16,8 +16,8 @@ import com.j3d.storage.files.FilesUtility;
 import com.j3d.storage.files.IOSupplier;
 import com.j3d.storage.files.protocol.UnsupportedVersionException;
 import com.j3d.ui.dialog.Spinner;
-import com.yetnt.utils.collection.HashMultiMap;
-import com.yetnt.utils.tuple.Pair;
+import io.github.yetnt.utils.collection.HashMultiMap;
+import io.github.yetnt.utils.tuple.Pair;
 import org.jetbrains.annotations.NotNull;
 
 import java.awt.*;

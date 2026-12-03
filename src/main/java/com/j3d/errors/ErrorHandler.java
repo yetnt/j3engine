@@ -8,7 +8,7 @@ import com.j3d.engine.react.events.EventType;
 import com.j3d.engine.react.events.payloads.EmittedErrorEventPayload;
 import com.j3d.errors.severity.*;
 import com.j3d.ui.engine.J3Splash;
-import com.yetnt.utils.tuple.Pair;
+import io.github.yetnt.utils.tuple.Pair;
 import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;

@@ -1,8 +1,8 @@
 package com.j3d.gen.docs;
 
 import com.j3d.StaticRefs;
-import com.yetnt.utils.io.JarPath;
-import com.yetnt.utils.tuple.Pair;
+import io.github.yetnt.utils.io.JarPath;
+import io.github.yetnt.utils.tuple.Pair;
 
 import java.io.File;
 import java.util.LinkedHashMap;

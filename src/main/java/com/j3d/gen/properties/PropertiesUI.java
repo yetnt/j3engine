@@ -8,7 +8,7 @@ import com.j3d.engine.scene.nodes.geometry.*;
 import com.j3d.engine.scene.nodes.layer.Layer;
 import com.j3d.ui.engine.floating.properties.PropertyEntry;
 import com.j3d.ui.engine.floating.properties.panels.*;
-import com.yetnt.utils.collection.HashMultiMap;
+import io.github.yetnt.utils.collection.HashMultiMap;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 

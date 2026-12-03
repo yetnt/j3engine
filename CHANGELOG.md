@@ -133,7 +133,7 @@ This has a lot of things from the over a year of dev so like yeah ill briefly me
   * Grid2dPanel now shows points which intersect the plane and allow clicking and using them like any point (if you click the Query button)
   * Grid2dPanel now has 9 Spinners for each component of the origin, v1 and v2 vectors respectively
   * Grid2dPanel correctly labels itself Grid2dPanel and not the history panel
-* The following have since been moved to `com.yetnt.utils`
+* The following have since been moved to `io.github.yetnt.utils`
   * Introduce QuadFunction
   * Introduce Colours utility for adding an alpha to colours and ReactivePoint in relation to Grid2dPanel
 * Introduce REACTIVE_POINT_INVALIDATED and its own payload.
@@ -155,7 +155,7 @@ instead of passing it up the chain
 * Change responsibility of `J3DPanel` running an `Artefact` to be in `EngineFrame`
   * As a result `StaticRefs` no longer has `getArtefact` or `registerArtefact`
 * Added future capability to `Main` via `Main#test(Artefact)`
-* Removed `Parsing.removeCCol` in favour of `com.yetnt.utils.builder.AnsiColour.remove`
+* Removed `Parsing.removeCCol` in favour of `io.github.yetnt.utils.builder.AnsiColour.remove`
 * Removed `JarPath` in favour of `com.yetnt.io.JarPath`
 * Added public test flag in `StaticConfig` such that everything can be aware
 of the current testing environment.

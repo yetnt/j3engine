@@ -19,9 +19,9 @@ import com.j3d.engine.scene.nodes.geometry.base.Winding;
 import com.j3d.engine.scene.nodes.util.Sampler;
 import com.j3d.ui.SafeJLabel;
 import com.j3d.ui.theme.J3DTheme;
-import com.yetnt.utils.builders.InlineHTML;
-import com.yetnt.utils.tuple.Pair;
-import com.yetnt.utils.tuple.Triple;
+import io.github.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.tuple.Pair;
+import io.github.yetnt.utils.tuple.Triple;
 import org.jetbrains.annotations.NotNull;
 
 import java.awt.*;
@@ -185,7 +185,7 @@ public class ExtrudeCmd extends Command implements KeyedStatefulCommand {
         Sampler.joinNGonArbitaryVectors(extruded.toArrayList(), graphics2D);
 
         SceneManager sm = StaticRefs.throwIfNull(StaticRefs.getSceneManager());
-        Triple.forEachPair(
+        Triple.forEachZip(
                 original,
                 extruded,
                 (v1, v2) -> {

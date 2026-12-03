@@ -13,7 +13,7 @@ import com.j3d.engine.scene.copy.InvalidCopyException;
 import com.j3d.engine.scene.nodes.Thing;
 import com.j3d.engine.scene.nodes.geometry.*;
 import com.j3d.ui.SafeJLabel;
-import com.yetnt.utils.collection.buckets.Buckets;
+import io.github.yetnt.utils.collection.buckets.Buckets;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;

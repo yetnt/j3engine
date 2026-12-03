@@ -2,8 +2,8 @@ package com.j3d.engine.math.convert;
 
 import com.j3d.engine.math.CartesianPoint;
 import com.j3d.engine.math.ScreenPoint;
-import com.yetnt.utils.tuple.MutablePair;
-import com.yetnt.utils.tuple.SamePair;
+import io.github.yetnt.utils.tuple.MutablePair;
+import io.github.yetnt.utils.tuple.SamePair;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 

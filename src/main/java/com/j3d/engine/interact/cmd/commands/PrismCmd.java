@@ -19,8 +19,8 @@ import com.j3d.engine.scene.nodes.util.Sampler;
 import com.j3d.engine.scene.nodes.util.Solids;
 import com.j3d.ui.SafeJLabel;
 import com.j3d.ui.theme.J3DTheme;
-import com.yetnt.utils.builders.InlineHTML;
-import com.yetnt.utils.tuple.SamePair;
+import io.github.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.tuple.SamePair;
 import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;

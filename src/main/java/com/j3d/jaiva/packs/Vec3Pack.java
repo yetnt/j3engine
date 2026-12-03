@@ -12,8 +12,8 @@ import com.jaiva.interpreter.symbol.BaseFunction;
 import com.jaiva.interpreter.symbol.CallProperties;
 import com.jaiva.tokenizer.jdoc.JDoc;
 import com.jaiva.tokenizer.jdoc.JDocBuilder;
-import com.yetnt.utils.functional.function.ThrowableBiFunction;
-import com.yetnt.utils.tuple.Pair;
+import io.github.yetnt.utils.functional.function.ThrowableBiFunction;
+import io.github.yetnt.utils.tuple.Pair;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 

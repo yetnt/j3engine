@@ -15,7 +15,7 @@ import java.awt.event.KeyEvent;
  * While apart from settings, core settings are the modernied versio.
  * Settings who the user should not be able to access and thus is not available on the UI.
  */
-public abstract class StaticConfig {
+public final class StaticConfig {
     /**
      * A constant number to offset all components which get pushed down by the JMenuBar
      */

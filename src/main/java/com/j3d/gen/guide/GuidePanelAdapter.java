@@ -2,7 +2,7 @@ package com.j3d.gen.guide;
 
 import com.j3d.ui.engine.GuidePanel;
 import com.j3d.ui.theme.J3DTheme;
-import com.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.builders.InlineHTML;
 
 import java.awt.*;
 

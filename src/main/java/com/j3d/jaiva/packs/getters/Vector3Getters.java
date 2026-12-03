@@ -15,7 +15,7 @@ import com.jaiva.interpreter.symbol.CallProperties;
 import com.jaiva.tokenizer.jdoc.JDoc;
 import com.jaiva.tokenizer.tokens.Token;
 import com.jaiva.tokenizer.tokens.specific.TFuncCall;
-import com.yetnt.utils.functional.function.TriFunction;
+import io.github.yetnt.utils.functional.function.TriFunction;
 
 import java.util.ArrayList;
 import java.util.List;

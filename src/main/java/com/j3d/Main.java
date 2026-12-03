@@ -7,7 +7,7 @@ import com.j3d.ui.theme.J3DTheme;
 
 import java.io.File;
 
-public class Main {
+public final class Main {
     public static void main(String[] args) {
         FlatDarkLaf.setup();
         StaticRefs.none();

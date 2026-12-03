@@ -10,7 +10,7 @@ import com.j3d.gen.guide.Anchor;
 import com.j3d.gen.guide.GuidePanelAdapter;
 import com.j3d.gen.guide.generic.DoubleClickStep;
 import com.j3d.ui.theme.J3DTheme;
-import com.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.builders.InlineHTML;
 
 import javax.swing.*;
 import java.awt.*;

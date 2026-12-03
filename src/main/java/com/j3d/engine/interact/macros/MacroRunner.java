@@ -22,8 +22,8 @@ import com.j3d.engine.react.events.EventPayload;
 import com.j3d.engine.react.events.EventType;
 import com.j3d.ui.SafeJLabel;
 import com.j3d.utility.Parsing;
-import com.yetnt.utils.tuple.SamePair;
-import com.yetnt.utils.tuple.Triple;
+import io.github.yetnt.utils.tuple.SamePair;
+import io.github.yetnt.utils.tuple.Triple;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -253,7 +253,7 @@ public class MacroRunner implements EventListener {
                         })
                         .map((s) -> s
                                     .map(Integer::parseInt)
-                                    .mapTo(ScreenPoint::new)
+                                    .zip(ScreenPoint::new)
                         );
 
         StaticRefs.throwIfNull(StaticRefs.getSceneManager()).select(

@@ -9,8 +9,8 @@ import com.j3d.engine.react.events.EventPayload;
 import com.j3d.engine.react.events.EventReactor;
 import com.j3d.engine.react.events.EventType;
 import com.j3d.ui.SafeJLabel;
-import com.yetnt.utils.builders.InlineHTML;
-import com.yetnt.utils.tuple.SamePair;
+import io.github.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.tuple.SamePair;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

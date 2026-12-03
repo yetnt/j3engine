@@ -6,7 +6,7 @@ import com.j3d.gen.docs.reader.tokens.TWrapper;
 import com.j3d.gen.docs.reader.tokens.wrappers.*;
 import com.j3d.ui.docs.DocsFrame;
 import com.j3d.utility.Parsing;
-import com.yetnt.utils.io.JarPath;
+import io.github.yetnt.utils.io.JarPath;
 
 import java.io.IOException;
 import java.util.ArrayList;

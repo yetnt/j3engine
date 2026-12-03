@@ -14,7 +14,7 @@ import com.j3d.engine.scene.nodes.geometry.*;
 import com.j3d.engine.scene.nodes.layer.Layer;
 import com.j3d.ui.SafeJLabel;
 import com.j3d.ui.dialog.AreYouSure;
-import com.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.builders.InlineHTML;
 import org.jetbrains.annotations.NotNull;
 
 import java.time.LocalTime;

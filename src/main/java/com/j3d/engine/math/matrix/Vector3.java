@@ -6,7 +6,7 @@ import com.j3d.engine.scene.Camera;
 import com.j3d.gen.settings.Settings;
 import com.j3d.jaiva.EngineObject;
 import com.j3d.jaiva.packs.getters.GettersPack;
-import com.yetnt.utils.tuple.Triple;
+import io.github.yetnt.utils.tuple.Triple;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -301,7 +301,7 @@ public non-sealed class Vector3 implements MatrixInterface {
         double dz = d.getZ();
         // this setting is default to 18. So 10e-18
         if (dz < Math.pow(10, -Settings.cameraProperties.nearZeroProjectionPower.getValue()))
-            dz = 1e-6; // Avoid division by zero or near-zero
+            dz = 1e-6;
         double bz = (e.getZ() / dz) * d.getX() + e.getX();
         double by = (e.getZ() / dz) * d.getY() + e.getY();
 
@@ -380,11 +380,11 @@ public non-sealed class Vector3 implements MatrixInterface {
      * @return The final accumulated value.
      */
     @SuppressWarnings("unused") // might need later
-    public static <K> K reduce(@Nullable ArrayList<Vector3> vectors, @NotNull BiFunction<Vector3, K, K> reducer, @NotNull K initialValue) {
+    public static <K> K reduce(@Nullable ArrayList<Vector3> vectors, @NotNull BiFunction<K, Vector3, K> reducer, @NotNull K initialValue) {
         K result = initialValue;
         if (vectors == null) return result;
         for (Vector3 vector : vectors) {
-            result = reducer.apply(vector, result);
+            result = reducer.apply(result, vector);
         }
         return result;
     }
@@ -504,12 +504,6 @@ public non-sealed class Vector3 implements MatrixInterface {
     @Contract(pure = true)
     public Stream<Double> stream() {
         return Stream.of(x, y, z);
-    }
-
-    @Contract(pure = true)
-    @SuppressWarnings("unused") // might need later
-    public Triple<Double> triple() {
-        return new Triple<>(x, y, z);
     }
 
     /**

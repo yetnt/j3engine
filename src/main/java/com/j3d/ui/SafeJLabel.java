@@ -5,7 +5,7 @@ import com.j3d.engine.interact.cmd.CommandParser;
 import com.j3d.threads.TimeoutWorker;
 import com.j3d.ui.engine.CommandPalette;
 import com.j3d.ui.theme.J3DTheme;
-import com.yetnt.utils.builders.InlineHTML;
+import io.github.yetnt.utils.builders.InlineHTML;
 
 import javax.swing.*;
 import java.awt.*;

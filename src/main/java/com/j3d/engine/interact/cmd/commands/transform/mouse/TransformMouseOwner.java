@@ -10,7 +10,7 @@ import com.j3d.engine.math.ScreenPoint;
 import com.j3d.engine.react.events.EventType;
 import com.j3d.engine.react.events.payloads.ChangeCentreEventPayload;
 import com.j3d.engine.scene.nodes.geometry.GPoint;
-import com.yetnt.utils.tuple.Pair;
+import io.github.yetnt.utils.tuple.Pair;
 
 import java.awt.*;
 import java.awt.event.MouseEvent;
