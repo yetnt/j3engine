@@ -18,8 +18,8 @@ import com.jaiva.interpreter.libs.BaseLibrary;
 import com.jaiva.interpreter.libs.annotation.Exports;
 import com.jaiva.interpreter.libs.annotation.PublicLibrary;
 import com.jaiva.interpreter.runtime.IConfig;
-import com.jaiva.interpreter.symbol.BaseFunction;
-import com.jaiva.interpreter.symbol.CallProperties;
+import com.jaiva.interpreter.symbol.fn.ImplementedFunction;
+import com.jaiva.interpreter.symbol.fn.CallProperties;
 import com.jaiva.tokenizer.tokens.Token;
 import com.jaiva.tokenizer.tokens.specific.TFuncCall;
 import org.jetbrains.annotations.NotNull;
@@ -38,7 +38,7 @@ public class TestPack extends BaseLibrary {
         add(new FValidate());
     }
 
-    public static class FEcho extends BaseFunction {
+    public static class FEcho extends ImplementedFunction {
         public FEcho() {
             super(FunctionBuilder.start()
                     .name("echo")
@@ -61,7 +61,7 @@ public class TestPack extends BaseLibrary {
         }
     }
 
-    public static class FFind extends BaseFunction {
+    public static class FFind extends ImplementedFunction {
         public FFind() {
             super(FunctionBuilder.start()
                     .name("find")
@@ -95,7 +95,7 @@ public class TestPack extends BaseLibrary {
         }
     }
 
-    public static class FValidate extends BaseFunction {
+    public static class FValidate extends ImplementedFunction {
         public FValidate() {
             super(FunctionBuilder.start()
                     .name("isValid")

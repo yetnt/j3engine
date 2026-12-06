@@ -20,6 +20,7 @@ import com.j3d.gen.grid.*;
 import com.j3d.gen.grid.Point;
 import com.j3d.ui.engine.EngineFrame;
 import com.j3d.ui.engine.FloatingPanel;
+import com.j3d.ui.engine.floating.DrawablePanel;
 import com.j3d.ui.theme.J3DTheme;
 import io.github.yetnt.utils.builders.InlineHTML;
 import io.github.yetnt.utils.functional.function.QuadFunction;
@@ -50,7 +51,7 @@ public class Grid2DPanel extends javax.swing.JPanel {
 
     public FloatingPanel floatingPanel = new FloatingPanel("Grid2d!");
     public static CartesianPoint mousePosInPanel = new CartesianPoint(0, 0);
-    public static MutablePair<Integer, Integer> offset = new MutablePair<>(0, 0);
+    public static MutablePair<Double, Double> offset = new MutablePair<>(0d, 0d);
 
     private final UUID overlapId = UUID.randomUUID();
 
@@ -186,8 +187,8 @@ public class Grid2DPanel extends javax.swing.JPanel {
                             }
                         } else {
                             // i forgor the delta.
-                            int dx_cart = (int) ((old.x - e.getX()) / scale);
-                            int dy_cart = (int) ((old.y - e.getY()) / scale);
+                            double dx_cart = ((old.x - e.getX()) / scale);
+                            double dy_cart = ((old.y - e.getY()) / scale);
 
                             int mult = 1;
 

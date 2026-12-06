@@ -9,8 +9,8 @@ import com.jaiva.interpreter.libBuilders.func.*;
 import com.jaiva.interpreter.libBuilders.func.arg.AArgument;
 import com.jaiva.interpreter.libs.BaseLibrary;
 import com.jaiva.interpreter.libs.annotation.PublicLibrary;
-import com.jaiva.interpreter.symbol.BaseFunction;
-import com.jaiva.interpreter.symbol.CallProperties;
+import com.jaiva.interpreter.symbol.fn.ImplementedFunction;
+import com.jaiva.interpreter.symbol.fn.CallProperties;
 import com.jaiva.interpreter.symbol.Symbol;
 import com.jaiva.tokenizer.jdoc.JDoc;
 import com.jaiva.tokenizer.jdoc.JDocBuilder;
@@ -115,7 +115,7 @@ public class GettersPack extends BaseLibrary {
 
     public static void putAliases(BiConsumer<Symbol, String[]> addConsumer, String namespace, JDocBuilder jDocBuilder, Getter getter, @NotNull String ...labels) {
         String name = "get_" + namespace + "_" + labels[0];
-        BaseFunction bf = of(name, jDocBuilder, getter);
+        ImplementedFunction bf = of(name, jDocBuilder, getter);
         String[] newLabels =  new String[labels.length];
         for (int i = 0; i < labels.length; i++) {
             String l = labels[i];
@@ -126,13 +126,13 @@ public class GettersPack extends BaseLibrary {
 
     public static void put(@NotNull Consumer<Symbol> addConsumer, String namespace, String label, JDocBuilder jDocBuilder, Getter getter) {
         String name = "get_" + namespace + "_" + label;
-        BaseFunction bf = of(name, jDocBuilder, getter);
+        ImplementedFunction bf = of(name, jDocBuilder, getter);
         addConsumer.accept(bf);
     }
 
     @NotNull
     @Contract("_, _, _ -> new")
-    public static BaseFunction of(String name, JDocBuilder docs, Getter getter) {
+    public static ImplementedFunction of(String name, JDocBuilder docs, Getter getter) {
         return new AbstractFunction(
                 name,
                 docs,
@@ -140,7 +140,7 @@ public class GettersPack extends BaseLibrary {
         );
     }
 
-    public static class AbstractFunction extends BaseFunction {
+    public static class AbstractFunction extends ImplementedFunction {
         private final Getter getter;
         public AbstractFunction(String name, JDocBuilder docs, Getter getter) {
             super(FunctionBuilder.start()
@@ -156,7 +156,7 @@ public class GettersPack extends BaseLibrary {
         }
 
         @Override
-        public Object call(com.jaiva.interpreter.symbol.CallProperties callProperties) throws Exception {
+        public Object call(com.jaiva.interpreter.symbol.fn.CallProperties callProperties) throws Exception {
             checkParams(callProperties.toCheckParams());
 
             Object arr = callProperties.params().getFirst();

@@ -54,8 +54,8 @@ public class J3DPanel extends JPanel {
     }
 
     @Override
-    public void paint(Graphics g) {
-        super.paint(g);
+    public void paintComponent(Graphics g) {
+        super.paintComponent(g);
         StaticRefs.throwIfNull(StaticRefs.getSceneManager()).draw((Graphics2D) g);
         // draw selection area ontop of all render things.
         if (selectionArea[0] != null && selectionArea[1] != null)

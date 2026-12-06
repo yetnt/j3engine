@@ -11,7 +11,7 @@ import com.j3d.engine.scene.nodes.geometry.GObjectRegistry;
 import com.j3d.engine.scene.nodes.layer.Layer;
 import com.j3d.jaiva.packs.getters.GettersPack;
 import com.j3d.jaiva.packs.getters.J3DGetterException;
-import com.jaiva.interpreter.symbol.CallProperties;
+import com.jaiva.interpreter.symbol.fn.CallProperties;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 

@@ -9,6 +9,7 @@ import com.j3d.engine.scene.nodes.layer.LayerList;
 import com.j3d.gen.graph.GraphNode;
 import com.j3d.gen.graph.Plot;
 import io.github.yetnt.utils.collection.buckets.Buckets;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 
@@ -19,11 +20,15 @@ import java.util.ArrayList;
  * in reality it is not. It's a graph. This is just bare bones impl to test the generation.
  */
 public final class BottomUp implements PlotMethod {
+
+    public BottomUp() {}
+
     @Override
-    public void plot(Plot plot, PlotFilter filter, LayerList layers) throws Exception {
+    public void plot(Plot plot, PlotFilter filter, @NotNull LayerList layers) throws Exception {
         int y = 0;
         int layerX = 0;
         for (Layer layer : layers) {
+            if (layer.getName().equals(Layer.BACKGROUND_ID)) continue;
             int thingX = 0;
             for (Thing thing : layer) {
 

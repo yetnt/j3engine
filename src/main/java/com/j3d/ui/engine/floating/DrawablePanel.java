@@ -1,4 +1,4 @@
-package com.j3d.ui.engine.floating.grid2d;
+package com.j3d.ui.engine.floating;
 
 import com.j3d.engine.math.Dim;
 
@@ -27,8 +27,8 @@ public class DrawablePanel extends JPanel {
     }
 
     @Override
-    public void paint(Graphics g) {
-        super.paint(g);
+    public void paintComponent(Graphics g) {
+        super.paintComponent(g);
         ((Graphics2D)g).setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         consumer.accept((Graphics2D) g);
     }

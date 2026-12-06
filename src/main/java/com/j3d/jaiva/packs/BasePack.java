@@ -3,7 +3,6 @@ package com.j3d.jaiva.packs;
 import com.j3d.StaticRefs;
 import com.j3d.engine.math.matrix.Vector3;
 import com.j3d.engine.scene.SceneObject;
-import com.j3d.engine.scene.nodes.Thing;
 import com.j3d.jaiva.EngineObject;
 import com.j3d.jaiva.TypeConverter;
 import com.jaiva.errors.InterpreterException;
@@ -11,8 +10,8 @@ import com.jaiva.interpreter.libBuilders.func.FunctionBuilder;
 import com.jaiva.interpreter.libs.BaseLibrary;
 import com.jaiva.interpreter.libs.annotation.Exports;
 import com.jaiva.interpreter.libs.annotation.PublicLibrary;
-import com.jaiva.interpreter.symbol.BaseFunction;
-import com.jaiva.interpreter.symbol.CallProperties;
+import com.jaiva.interpreter.symbol.fn.ImplementedFunction;
+import com.jaiva.interpreter.symbol.fn.CallProperties;
 import io.github.yetnt.utils.tuple.Triple;
 
 import java.awt.*;
@@ -30,7 +29,7 @@ public class BasePack extends BaseLibrary {
         add(new FLayers());
     }
 
-    public static UUID parseId(Object obj, CallProperties callProperties, BaseFunction instance, int paramPos) throws InterpreterException {
+    public static UUID parseId(Object obj, CallProperties callProperties, ImplementedFunction instance, int paramPos) throws InterpreterException {
         if (obj instanceof String st) {
             try {
                 return UUID.fromString(st);
@@ -61,7 +60,6 @@ public class BasePack extends BaseLibrary {
                     callProperties.getLineNumber()
             );
 
-
         EngineObject object;
         try {
             object = EngineObject.from(obj2);
@@ -90,7 +88,7 @@ public class BasePack extends BaseLibrary {
 
     }
 
-    public static Vector3 parseV3(Object obj, CallProperties callProperties, BaseFunction instance, int paramPos) throws InterpreterException {
+    public static Vector3 parseV3(Object obj, CallProperties callProperties, ImplementedFunction instance, int paramPos) throws InterpreterException {
         if (!(obj instanceof ArrayList<?> obj2))
             throw new InterpreterException.FunctionParametersException(
                     callProperties.scope(),
@@ -146,7 +144,7 @@ public class BasePack extends BaseLibrary {
         }
     }
 
-    public static Color parseCol(Object obj, CallProperties callProperties, BaseFunction instance, int paramPos) throws InterpreterException {
+    public static Color parseCol(Object obj, CallProperties callProperties, ImplementedFunction instance, int paramPos) throws InterpreterException {
         if (!(obj instanceof ArrayList<?> obj2))
             throw new InterpreterException.FunctionParametersException(
                     callProperties.scope(),
@@ -205,7 +203,7 @@ public class BasePack extends BaseLibrary {
         }
     }
 
-    static class FLayers extends BaseFunction {
+    static class FLayers extends ImplementedFunction {
         public FLayers() {
             super(FunctionBuilder.start()
                     .setLib("j3d")

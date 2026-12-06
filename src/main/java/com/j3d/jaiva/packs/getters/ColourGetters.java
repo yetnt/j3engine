@@ -11,8 +11,8 @@ import com.jaiva.interpreter.libBuilders.func.FunctionBuilder;
 import com.jaiva.interpreter.libBuilders.func.arg.AArgument;
 import com.jaiva.interpreter.libs.BaseLibrary;
 import com.jaiva.interpreter.runtime.IConfig;
-import com.jaiva.interpreter.symbol.BaseFunction;
-import com.jaiva.interpreter.symbol.CallProperties;
+import com.jaiva.interpreter.symbol.fn.ImplementedFunction;
+import com.jaiva.interpreter.symbol.fn.CallProperties;
 import com.jaiva.tokenizer.jdoc.JDoc;
 import com.jaiva.tokenizer.tokens.Token;
 import com.jaiva.tokenizer.tokens.specific.TFuncCall;
@@ -80,7 +80,7 @@ public class ColourGetters extends BaseLibrary {
         );
     }
 
-    public static class ColourFunction extends BaseFunction {
+    public static class ColourFunction extends ImplementedFunction {
         Color colour;
         public ColourFunction(Color col) {
             super(FunctionBuilder.start()
@@ -152,7 +152,7 @@ public class ColourGetters extends BaseLibrary {
                         default: yield Token.voidValue(callProperties.getLineNumber());
                     }
                 }
-                case BaseFunction function -> function.call(
+                case ImplementedFunction function -> function.call(
                         list, callProperties.config(), callProperties.scope(), callProperties.tFuncCall()
                 );
                 default -> Token.voidValue(callProperties.getLineNumber());

@@ -15,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
  * @see CartesianPoint#toScreen(ConversionWithOffset)
  * @author Lehlogonolo Poole
  */
-public class Offset extends SamePair<Integer> {
+public class Offset extends SamePair<Number> {
 
     /**
      * A constant identical to instantiating the class with 0 as both values.
@@ -28,6 +28,9 @@ public class Offset extends SamePair<Integer> {
      * @param y The Y offset
      */
     public Offset(int x, int y) {
+        super(x, y);
+    }
+    public Offset(double x, double y) {
         super(x, y);
     }
 
@@ -43,16 +46,31 @@ public class Offset extends SamePair<Integer> {
      * Returns the X offset
      * @return The X offset component
      */
-    public int getXOffset() {
-        return first;
+    public int getXIntOffset() {
+        return first.intValue();
     }
 
     /**
      * Returns the Y offset
      * @return The Y offset component
      */
-    public int getYOffset() {
-        return second;
+    public int getYIntOffset() {
+        return second.intValue();
+    }
+    /**
+     * Returns the X offset
+     * @return The X offset component
+     */
+    public double getXDoubleOffset() {
+        return first.doubleValue();
+    }
+
+    /**
+     * Returns the Y offset
+     * @return The Y offset component
+     */
+    public double getYDoubleOffset() {
+        return second.doubleValue();
     }
 
     /**
@@ -63,7 +81,12 @@ public class Offset extends SamePair<Integer> {
      */
     @NotNull
     @Contract("_ -> new")
-    public static <T extends Integer> Offset fromMutablePair(@NotNull MutablePair<T, T> mutablePair) {
+    public static <T extends Integer> Offset fromMutableIntPair(@NotNull MutablePair<T, T> mutablePair) {
+        return new Offset(mutablePair.getFirst(), mutablePair.getSecond());
+    }
+    @NotNull
+    @Contract("_ -> new")
+    public static <T extends Double> Offset fromMutableDoublePair(@NotNull MutablePair<T, T> mutablePair) {
         return new Offset(mutablePair.getFirst(), mutablePair.getSecond());
     }
 }

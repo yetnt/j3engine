@@ -16,8 +16,8 @@ import com.jaiva.interpreter.libBuilders.func.FunctionBuilder;
 import com.jaiva.interpreter.libBuilders.func.arg.AArgument;
 import com.jaiva.interpreter.libs.BaseLibrary;
 import com.jaiva.interpreter.libs.annotation.PublicLibrary;
-import com.jaiva.interpreter.symbol.BaseFunction;
-import com.jaiva.interpreter.symbol.CallProperties;
+import com.jaiva.interpreter.symbol.fn.ImplementedFunction;
+import com.jaiva.interpreter.symbol.fn.CallProperties;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -31,7 +31,7 @@ public class NewPack extends BaseLibrary {
         add(new FNewPoint(), new FJoin());
     }
 
-    static class FNewPoint extends BaseFunction {
+    static class FNewPoint extends ImplementedFunction {
         public FNewPoint() {
             super(FunctionBuilder.start()
                     .name("new_point")
@@ -81,7 +81,7 @@ public class NewPack extends BaseLibrary {
         }
     }
 
-    static class FJoin extends BaseFunction {
+    static class FJoin extends ImplementedFunction {
         public FJoin() {
             super(FunctionBuilder.start()
                     .name("join")

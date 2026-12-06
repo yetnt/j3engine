@@ -8,8 +8,8 @@ import com.jaiva.interpreter.libBuilders.func.FunctionBuilder;
 import com.jaiva.interpreter.libBuilders.func.arg.AArgument;
 import com.jaiva.interpreter.libs.BaseLibrary;
 import com.jaiva.interpreter.libs.annotation.PublicLibrary;
-import com.jaiva.interpreter.symbol.BaseFunction;
-import com.jaiva.interpreter.symbol.CallProperties;
+import com.jaiva.interpreter.symbol.fn.ImplementedFunction;
+import com.jaiva.interpreter.symbol.fn.CallProperties;
 import com.jaiva.tokenizer.jdoc.JDoc;
 import com.jaiva.tokenizer.jdoc.JDocBuilder;
 import io.github.yetnt.utils.functional.function.ThrowableBiFunction;
@@ -26,7 +26,7 @@ import java.util.function.Function;
 public class Vec3Pack extends BaseLibrary {
     static interface Vec3Func extends BiFunction<Vector3, Vector3, Object> {
     }
-    static interface Custom extends ThrowableBiFunction<CallProperties, BaseFunction, Vector3, InterpreterException> {}
+    static interface Custom extends ThrowableBiFunction<CallProperties, ImplementedFunction, Vector3, InterpreterException> {}
     static interface DocBuilder extends Function<JDocBuilder, JDocBuilder> {};
 
     public Vec3Pack() {
@@ -82,32 +82,32 @@ public class Vec3Pack extends BaseLibrary {
 
     @NotNull
     @Contract("_, _, _ -> new")
-    private static BaseFunction v3(Vec3Func func, String name, DocBuilder docBuilder) {
+    private static ImplementedFunction v3(Vec3Func func, String name, DocBuilder docBuilder) {
         return v3AsTwo(func, null, null, docBuilder, name, false);
     }
 
     @NotNull
     @Contract("_, _, _ -> new")
-    private static BaseFunction v3(Function<Vector3, Object> func, String name, DocBuilder docBuilder) {
+    private static ImplementedFunction v3(Function<Vector3, Object> func, String name, DocBuilder docBuilder) {
         return v3AsTwo(null, func, null, docBuilder, name, false);
     }
 
     @NotNull
     @Contract("_, _, _, _ -> new")
-    private static BaseFunction v3(Function<Vector3, Object> func, String name, DocBuilder docBuilder, boolean noSecondParam) {
+    private static ImplementedFunction v3(Function<Vector3, Object> func, String name, DocBuilder docBuilder, boolean noSecondParam) {
         return v3AsTwo(null, func, null, docBuilder, name, noSecondParam);
     }
 
 
     @NotNull
     @Contract("_, _, _, _ -> new")
-    private static <T> BaseFunction v3(Custom func, String name, DocBuilder docBuilder, AArgument ...aArgument) {
+    private static <T> ImplementedFunction v3(Custom func, String name, DocBuilder docBuilder, AArgument ...aArgument) {
         return v3AsTwo(null, null, new Pair<>(func, aArgument), docBuilder, name, false);
     }
 
     @NotNull
     @Contract("_, _, _, _, _, _ -> new")
-    private static <T> BaseFunction v3AsTwo(
+    private static <T> ImplementedFunction v3AsTwo(
             Vec3Func func,
             Function<Vector3, Object> func2,
             Pair<Custom, AArgument[]> func3,
@@ -131,7 +131,7 @@ public class Vec3Pack extends BaseLibrary {
                 }
             }
         }
-        return new BaseFunction(FunctionBuilder.start()
+        return new ImplementedFunction(FunctionBuilder.start()
                 .name("v3_" + name)
                 .arguments(arguments)
                 .docs(jDocBuilder)

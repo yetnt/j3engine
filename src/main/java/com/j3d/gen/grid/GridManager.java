@@ -17,7 +17,7 @@ import com.j3d.engine.scene.SceneManager;
 import com.j3d.engine.scene.find.FindResult;
 import com.j3d.engine.scene.find.Finder;
 import com.j3d.engine.scene.nodes.geometry.GPoint;
-import com.j3d.ui.engine.floating.grid2d.DrawablePanel;
+import com.j3d.ui.engine.floating.DrawablePanel;
 import com.j3d.ui.engine.floating.grid2d.Grid2DPanel;
 import com.j3d.ui.theme.J3DTheme;
 import io.github.yetnt.utils.tuple.SamePair;
@@ -434,7 +434,7 @@ public class GridManager implements EventListener {
     }
 
     public static Offset fromMut() {
-        return Offset.fromMutablePair(Grid2DPanel.offset);
+        return Offset.fromMutableDoublePair(Grid2DPanel.offset);
     }
 
 }

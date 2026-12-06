@@ -60,8 +60,8 @@ public final class ScreenPoint extends BasePoint<Integer> {
      */
     @Contract(pure = true)
     public CartesianPoint toPoint(@NotNull ConversionWithOffset conversion) {
-        double adjustedX = (((x)- conversion.size().width / 2.0) / conversion.scale()) - conversion.offset().getXOffset();
-        double adjustedY = ((conversion.size().height / 2.0 - y) / conversion.scale()) -  conversion.offset().getYOffset();
+        double adjustedX = (((x)- conversion.size().width / 2.0) / conversion.scale()) - conversion.offset().getXDoubleOffset();
+        double adjustedY = ((conversion.size().height / 2.0 - y) / conversion.scale()) -  conversion.offset().getYDoubleOffset();
         return new CartesianPoint(adjustedX, adjustedY);
     }
 

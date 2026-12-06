@@ -67,7 +67,6 @@
     <Container class="javax.swing.JPanel" name="drawPanel">
       <AuxValues>
         <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new DrawablePanel()"/>
-        <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="17"/>
       </AuxValues>
 
       <Layout>

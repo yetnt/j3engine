@@ -1,24 +1,20 @@
 package com.j3d.ui.engine.floating.graph;
 
 import com.j3d.engine.math.CartesianPoint;
-import com.j3d.engine.math.Dim;
 import com.j3d.engine.math.ScreenPoint;
 import com.j3d.engine.math.convert.ConversionWithOffset;
 import com.j3d.engine.math.convert.Offset;
-import com.j3d.gen.grid.GridManager;
-import com.j3d.gen.grid.Line;
+import com.j3d.gen.graph.GraphManager;
 import com.j3d.ui.engine.FloatingPanel;
-import com.j3d.ui.engine.floating.grid2d.DrawablePanel;
-import com.j3d.ui.engine.floating.grid2d.Grid2DPanel;
-import static com.j3d.ui.engine.floating.grid2d.Grid2DPanel.mousePosInPanel;
-import static com.j3d.ui.engine.floating.grid2d.Grid2DPanel.offset;
+import com.j3d.ui.engine.floating.DrawablePanel;
 import com.j3d.ui.theme.J3DTheme;
 import io.github.yetnt.utils.tuple.MutablePair;
-import java.awt.Color;
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNull;
+
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseWheelEvent;
-import java.util.UUID;
 import javax.swing.JPanel;
 
 /**
@@ -30,13 +26,13 @@ public class GraphPanel extends javax.swing.JPanel {
     
     public FloatingPanel floatingPanel = new FloatingPanel("Graph Panel");
     public static CartesianPoint mousePosInPanel = new CartesianPoint(0, 0);
-    public static MutablePair<Integer, Integer> offset = new MutablePair<>(0, 0);
+    public static MutablePair<Double, Double> offset = new MutablePair<>(0d, 0d);
 
-    private double scale = 20;
+    private double scale = 200;
     
     private java.awt.Point old = new java.awt.Point(0, 0);
     
-    private GraphManager gm =  new GraphManager(this);
+    private GraphManager gm;
 
     /**
      * Creates new form GraphPanel
@@ -51,30 +47,14 @@ public class GraphPanel extends javax.swing.JPanel {
         J3DTheme.commitAsGenericLbl(jButton1, true);
         J3DTheme.commitAsGenericUi(btnsPanel);
         J3DTheme.commitAsGenericUi(drawPanel);
-        
-        drawPanel.addMouseWheelListener(
-                new MouseAdapter() {
-                    @Override
-                    public void mouseWheelMoved(MouseWheelEvent e) {
-                        super.mouseWheelMoved(e);
-                        scale *= Math.pow(1.1, -e.getWheelRotation());
-                    }
-                }
-        );
+
         drawPanel.addMouseMotionListener(
                 new MouseAdapter() {
                     @Override
                     public void mouseMoved(MouseEvent e) {
                         super.mouseMoved(e);
                         old = e.getPoint();
-                        mousePosInPanel =
-                                new ScreenPoint(e.getX(), e.getY())
-                                        .toPoint(new ConversionWithOffset(scale, new Dim(
-                                                drawPanel.getSize().width,
-                                                drawPanel.getSize().height
-                                        ),
-                                                Offset.fromMutablePair(offset)
-                                        ));
+                        mousePosInPanel = from(e.getX(), e.getY());
                         drawPanel.repaint();
                     }
 
@@ -85,8 +65,8 @@ public class GraphPanel extends javax.swing.JPanel {
                             return;
                         } else {
                             // i forgor the delta.
-                            int dx_cart = (int) ((old.x - e.getX()) / scale);
-                            int dy_cart = (int) ((old.y - e.getY()) / scale);
+                            double dx_cart = ((old.x - e.getX()) / scale);
+                            double dy_cart = ((old.y - e.getY()) / scale);
 
                             int mult = 1;
 
@@ -98,13 +78,49 @@ public class GraphPanel extends javax.swing.JPanel {
                             offset.setSecond(offset.getSecond() + (mult * dy_cart));
                         }
                         old = e.getPoint();
+                        drawPanel.repaint();
                     }
                 }
+        );
+        drawPanel.addMouseWheelListener(
+                new MouseAdapter() {
+                    @Override
+                    public void mouseWheelMoved(MouseWheelEvent e) {
+                        super.mouseWheelMoved(e);
+                        scale *= Math.pow(1.1, -e.getWheelRotation());
+                        drawPanel.repaint();
+                    }
+                }
+        );
+        try {
+            gm = new GraphManager(this);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @NotNull
+    private CartesianPoint from(int x, int y) {
+        return new ScreenPoint(x, y)
+                        .toPoint(
+                                newConversion()
+                        );
+    }
+
+    @NotNull
+    @Contract(" -> new")
+    public ConversionWithOffset newConversion() {
+        return new ConversionWithOffset(
+                scale, getDrawPanel().sizeDim(), Offset.fromMutableDoublePair(offset)
         );
     }
 
     public void toggleHidden() {
         floatingPanel.toggleHidden();
+    }
+
+    public DrawablePanel getDrawPanel() {
+        return (DrawablePanel) drawPanel;
     }
 
     /**
@@ -118,6 +134,7 @@ public class GraphPanel extends javax.swing.JPanel {
 
         btnsPanel = new javax.swing.JPanel();
         jButton1 = new javax.swing.JButton();
+        drawPanel = new DrawablePanel();
 
         jButton1.setText("Generate");
         jButton1.addActionListener(this::jButton1ActionPerformed);
@@ -167,13 +184,17 @@ public class GraphPanel extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
+        try {
+            gm.regenerate();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel btnsPanel;
-    public final javax.swing.JPanel drawPanel = new DrawablePanel();
+    private javax.swing.JPanel drawPanel;
     private javax.swing.JButton jButton1;
     // End of variables declaration//GEN-END:variables
 }
