@@ -4,9 +4,9 @@
  */
 package com.j3d.ui.settings.panels;
 
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.payloads.SettingUpdatedPayload;
+import com.j3d.engine.react.pubsub.Notification;
+import com.j3d.engine.react.pubsub.NotificationType;
+import com.j3d.engine.react.pubsub.payloads.SettingUpdatedNotificaiton;
 import com.j3d.gen.settings.types.EnumSetting;
 import com.j3d.ui.theme.J3DTheme;
 
@@ -107,10 +107,10 @@ public final class ButtonGroupSPanel<E extends Enum> extends AbstractPanel<EnumS
     // End of variables declaration//GEN-END:variables
 
     @Override
-    public <K> void onEvent(EventType event, EventPayload<K> properties) {
-        if (event != EventType.SETTING_CODE_UPDATED) return;
+    public <K> void onNotif(NotificationType notificationType, Notification<K> notification) {
+        if (notificationType != NotificationType.SETTING_CODE_UPDATED) return;
         for (JRadioButton btn : buttons) {
-            if (btn.getName().equals(((Enum<?>) ((SettingUpdatedPayload<?>) properties).getNewValue()).name())) {
+            if (btn.getName().equals(((Enum<?>) ((SettingUpdatedNotificaiton<?>) notification).getNewValue()).name())) {
                 btn.setSelected(true);
                 return;
             }

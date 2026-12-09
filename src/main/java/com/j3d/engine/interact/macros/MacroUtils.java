@@ -10,7 +10,7 @@ import com.j3d.engine.interact.cmd.commands.macro.RunCmd;
 import com.j3d.engine.interact.input.keyboard.J3Key;
 import com.j3d.engine.interact.input.keyboard.KeyBindings;
 import com.j3d.engine.interact.selection.SelectionManager;
-import com.j3d.engine.react.events.EventType;
+import com.j3d.engine.react.pubsub.NotificationType;
 import com.j3d.storage.files.engine.MacrosFolder;
 import com.j3d.ui.engine.ContextMenu;
 import com.j3d.ui.engine.EngineFrame;
@@ -84,7 +84,7 @@ public class MacroUtils {
      * Default Constructor.
      * <p>
      *     This has the added job of instantiating {@link MacroRecorder} and {@link MacroRunner} and attaching them as listeners
-     *     to the instances they wish to listen to
+     *     to the instances they wish to subscribe to
      * </p>
      */
     public MacroUtils() {
@@ -92,14 +92,14 @@ public class MacroUtils {
         macroRunner = new MacroRunner();
 
         // to listen for COMMAND_FIRED
-        CommandsManager.commands.attachListener(macroRecorder);
+        CommandsManager.commands.subscribe(macroRecorder);
         // to listen for X_SELECTED
-        SelectionManager.selectionMouseOwner.attachListener(macroRecorder);
+        SelectionManager.selectionMouseOwner.subscribe(macroRecorder);
         // to listen for CAMERA_MOVED
-        StaticRefs.getCamera().attachListener(macroRecorder);
+        StaticRefs.getCamera().subscribe(macroRecorder);
 
         // to listen for STATEFUL_COMMAND_COMPLETED
-        CommandsManager.commands.attachListener(macroRunner);
+        CommandsManager.commands.subscribe(macroRunner);
 
         discover();
     }
@@ -234,7 +234,7 @@ public class MacroUtils {
     }
 
     /**
-     * List of classes the {@link MacroRecorder} will ignore when listening for {@link EventType#COMMAND_FIRED}
+     * List of classes the {@link MacroRecorder} will ignore when listening for {@link NotificationType#COMMAND_FIRED}
      */
     public static final List<Class<? extends Command>> commandsToIgnore = List.of(
             CameraCmd.class, MacroCmd.class

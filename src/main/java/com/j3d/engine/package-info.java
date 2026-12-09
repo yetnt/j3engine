@@ -15,7 +15,7 @@
  *             Such as a {@code Vector3} or {@code CartesianPoint}
  *         </li>
  *         <li>
- *             {@link com.j3d.engine.react} holds all reactive subsystems. Being the Actions (undo/redo) and event handling.
+ *             {@link com.j3d.engine.react} holds all reactive subsystems. Being the Actions (undo/redo) and notification handling.
  *         </li>
  *         <li>
  *             {@link com.j3d.engine.scene} holds all scene related components and subsystems. How the engine actually

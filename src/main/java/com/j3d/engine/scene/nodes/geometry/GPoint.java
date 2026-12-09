@@ -3,8 +3,8 @@ package com.j3d.engine.scene.nodes.geometry;
 import com.j3d.StaticRefs;
 import com.j3d.engine.geometry.Point;
 import com.j3d.engine.math.matrix.Vector3;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.payloads.GPointMovedEvent;
+import com.j3d.engine.react.pubsub.NotificationType;
+import com.j3d.engine.react.pubsub.payloads.GPointMovedNotification;
 import com.j3d.engine.scene.SceneManager;
 import com.j3d.engine.scene.copy.CopyProperties;
 import com.j3d.engine.scene.copy.InvalidCopyException;
@@ -64,7 +64,7 @@ public final class GPoint extends GObject implements HasParents<GObject>, Decomp
     @Override
     public void setPivot(Vector3 pivot) {
         setPivotNoEvent(pivot);
-        this.broadcast(EventType.GPOINT_RECALC_PIVOT, new GPointMovedEvent(this));
+        this.publish(NotificationType.GPOINT_RECALC_PIVOT, new GPointMovedNotification(this));
     }
 
     public void setPivotNoEvent(Vector3 pivot) {
@@ -145,8 +145,8 @@ public final class GPoint extends GObject implements HasParents<GObject>, Decomp
     }
 
     public void explode(GObject line) {
-        line.detachListener(this);
-        this.detachListener(line);
+        line.unsubscribe(this);
+        this.unsubscribe(line);
         removeParent(line);
     }
 

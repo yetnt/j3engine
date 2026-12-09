@@ -1,7 +1,7 @@
-package com.j3d.engine.react.events.payloads;
+package com.j3d.engine.react.pubsub.payloads;
 
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
+import com.j3d.engine.react.pubsub.Notification;
+import com.j3d.engine.react.pubsub.NotificationType;
 import com.j3d.gen.guide.GuideFlow;
 import com.j3d.gen.guide.GuideInfo;
 
@@ -17,14 +17,14 @@ import java.util.UUID;
  * @see com.j3d.gen.guide
  * @see GuideInfo
  * @see GuideFlow
- * @see EventType#GUIDE_CLOSING
+ * @see NotificationType#GUIDE_CLOSING
  * @author Lehlogonolo Poole
  */
-public class GuideInfoClosingPayload extends EventPayload<GuideInfo> {
+public class GuideInfoClosingNotification extends Notification<GuideInfo> {
 
     private final UUID uuid;
 
-    public GuideInfoClosingPayload(GuideInfo e) {
+    public GuideInfoClosingNotification(GuideInfo e) {
         super(e);
         this.uuid = e.getId();
     }

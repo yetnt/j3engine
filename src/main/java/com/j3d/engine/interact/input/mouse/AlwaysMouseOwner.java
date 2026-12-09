@@ -1,8 +1,8 @@
 package com.j3d.engine.interact.input.mouse;
 
 import com.j3d.StaticRefs;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.payloads.MouseClickPayload;
+import com.j3d.engine.react.pubsub.NotificationType;
+import com.j3d.engine.react.pubsub.payloads.MouseClickNotification;
 import com.j3d.ui.engine.EngineFrame;
 
 import java.awt.event.MouseEvent;
@@ -30,7 +30,7 @@ public final class AlwaysMouseOwner extends MouseOwner {
 
     @Override
     public void mousePressed(MouseEvent e) {
-        broadcast(EventType.MOUSE_CLICKED, new MouseClickPayload(this, e));
+        publish(NotificationType.MOUSE_CLICKED, new MouseClickNotification(this, e));
         if (ignore.contains(EngineFrame.getMouseOwner()))
             return;
         super.mousePressed(e);

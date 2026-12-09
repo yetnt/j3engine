@@ -2,10 +2,10 @@ package com.j3d.engine.scene.nodes.geometry;
 
 import com.j3d.engine.geometry.Segment;
 import com.j3d.engine.math.matrix.Vector3;
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.IdempotentEventListener;
-import com.j3d.engine.react.events.payloads.GPointMovedEvent;
+import com.j3d.engine.react.pubsub.Notification;
+import com.j3d.engine.react.pubsub.NotificationType;
+import com.j3d.engine.react.pubsub.IdempotentSubscriber;
+import com.j3d.engine.react.pubsub.payloads.GPointMovedNotification;
 import com.j3d.engine.scene.copy.CopyProperties;
 import com.j3d.engine.scene.copy.InvalidCopyException;
 import com.j3d.engine.scene.draw.RenderState;
@@ -23,11 +23,9 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 public final class GCurve extends GObject implements
-        IdempotentEventListener<GPointMovedEvent, SamePair<Double>>, DecomposeWhenDrawn<Segment>,
+        IdempotentSubscriber<GPointMovedNotification, SamePair<Double>>, DecomposeWhenDrawn<Segment>,
         GHasList {
 
     private GPoint start;
@@ -54,11 +52,11 @@ public final class GCurve extends GObject implements
 
         setPivot(controlPoint.getPivot()); // set the pivot to the control point
 
-        start.attachListener(this);
+        start.subscribe(this);
 //        start.addParent(this);
-        controlPoint.attachListener(this);
+        controlPoint.subscribe(this);
 //        controlPoint.addParent(this);
-        end.attachListener(this);
+        end.subscribe(this);
 //        end.addParent(this);
         addProps();
         decompose();
@@ -133,8 +131,8 @@ public final class GCurve extends GObject implements
         pointsList.forEach(point -> {
             if (point != null) {
                 point.explode(this);
-                detachListener(point);
-                point.detachListener(this);
+                unsubscribe(point);
+                point.unsubscribe(this);
             }
         });
         start = null;
@@ -177,9 +175,9 @@ public final class GCurve extends GObject implements
     double EPSILON = 1e-6;
 
     @Override
-    public void onEvent(EventType event, EventPayload properties) {
-        if (event == EventType.GPOINT_RECALC_PIVOT && properties instanceof GPointMovedEvent p)
-            handlePossibleDuplicates(event, p);
+    public void onNotif(NotificationType notificationType, Notification notification) {
+        if (notificationType == NotificationType.GPOINT_RECALC_PIVOT && notification instanceof GPointMovedNotification p)
+            handlePossibleDuplicates(notificationType, p);
     }
 
     @Override
@@ -188,7 +186,7 @@ public final class GCurve extends GObject implements
     }
 
     @Override
-    public void handlePossibleDuplicates(EventType type, GPointMovedEvent payload) {
+    public void handlePossibleDuplicates(NotificationType type, GPointMovedNotification payload) {
         setPivot(controlPoint.getPivot());
         invalidateAll();
         decompose();
@@ -197,7 +195,7 @@ public final class GCurve extends GObject implements
 //        if (Math.abs(reLengthA - lengthA) > EPSILON || Math.abs(reLengthB - lengthB) > EPSILON) {
 //            lengthA = reLengthA;
 //            lengthB = reLengthB;
-//            setPivot(payload.emitter.getPivot());
+//            setPivot(payload.publisher.getPivot());
 //            decompose();
 //        }
     }

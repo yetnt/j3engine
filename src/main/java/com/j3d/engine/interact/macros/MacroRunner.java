@@ -17,9 +17,9 @@ import com.j3d.engine.interact.selection.SelectionUtils;
 import com.j3d.engine.math.ScreenPoint;
 import com.j3d.engine.math.matrix.Vector3;
 import com.j3d.engine.math.rot.Rotation;
-import com.j3d.engine.react.events.EventListener;
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
+import com.j3d.engine.react.pubsub.Notification;
+import com.j3d.engine.react.pubsub.NotificationType;
+import com.j3d.engine.react.pubsub.Subscriber;
 import com.j3d.ui.SafeJLabel;
 import com.j3d.utility.Parsing;
 import io.github.yetnt.utils.tuple.SamePair;
@@ -50,7 +50,7 @@ import java.util.stream.Collectors;
  *                 <ul>
  *                     <li>
  *                         If yes : Exit early and instead only continue if we receive the
- *                         {@link EventType#STATEFUL_COMMAND_COMPLETED} event from
+ *                         {@link NotificationType#STATEFUL_COMMAND_COMPLETED} notif from
  *                         {@link Commands} which denotes the command has completed, then repeat.
  *                     </li>
  *                     <li>
@@ -65,8 +65,8 @@ import java.util.stream.Collectors;
  *     This class can be accessed via {@link MacroUtils} however should only be sued by {@link MacroCmd}
  *     (specifically its recording subcommand {@link RunCmd})
  * </p>
- * @see EventListener
- * @see EventType#STATEFUL_COMMAND_COMPLETED
+ * @see Subscriber
+ * @see NotificationType#STATEFUL_COMMAND_COMPLETED
  * @see Macro
  * @see MacroLine
  * @see MacroRecorder
@@ -74,7 +74,7 @@ import java.util.stream.Collectors;
  * @see MacroCmd
  * @see SemiStatefulCommand
  */
-public class MacroRunner implements EventListener {
+public class MacroRunner implements Subscriber {
 
     // da fiels below get cleared once we finsihed running a macro
     /**
@@ -94,9 +94,9 @@ public class MacroRunner implements EventListener {
      */
     private boolean running = false;
     /**
-     * Whether the macro should expect a {@link EventType#STATEFUL_COMMAND_COMPLETED} event to proceed execution.
+     * Whether the macro should expect a {@link NotificationType#STATEFUL_COMMAND_COMPLETED} notif to proceed execution.
      */
-    private boolean expectEvent = false;
+    private boolean expectNotification = false;
 
     /**
      * Package-private default constructor (Only {@link MacroUtils} can instantiate it)
@@ -128,7 +128,7 @@ public class MacroRunner implements EventListener {
     public void clean() {
         // purge ALL
         running = false;
-        expectEvent = false;
+        expectNotification = false;
         macro = null;
         logLabel = null;
         deque = new ArrayDeque<>();
@@ -162,16 +162,16 @@ public class MacroRunner implements EventListener {
     }
 
     /**
-     * Handles the event stuff of the macro. Specifically handles {@link EventType#STATEFUL_COMMAND_COMPLETED}
-     * only if {@link #expectEvent} is {@code true}
-     * @param event The type of event
-     * @param properties The given event payload
-     * @param <K> The event emitter. In this case it would be {@link Commands}
+     * Handles the notif stuff of the macro. Specifically handles {@link NotificationType#STATEFUL_COMMAND_COMPLETED}
+     * only if {@link #expectNotification} is {@code true}
+     * @param notificationType The type of notif
+     * @param notification The given notif payload
+     * @param <K> The publisher. In this case it would be {@link Commands}
      */
     @Override
-    public <K> void onEvent(EventType event, EventPayload<K> properties) {
-        if (event == EventType.STATEFUL_COMMAND_COMPLETED && expectEvent) {
-            expectEvent = false;
+    public <K> void onNotif(NotificationType notificationType, Notification<K> notification) {
+        if (notificationType == NotificationType.STATEFUL_COMMAND_COMPLETED && expectNotification) {
+            expectNotification = false;
             poll();
         }
     }
@@ -180,11 +180,11 @@ public class MacroRunner implements EventListener {
      * Execute a given command-line by stealing what the command parser itself thinks the parsed arguments would be.
      * @param line The input line
      * @return true indicating that the next macro instruction invocation can be polled via {@link #poll()} otherwise false
-     * indicating that {@link #expectEvent} is now true hence the next invocation will only happen once the event has been
-     * emitted.
+     * indicating that {@link #expectNotification} is now true hence the next invocation will only happen once the notification has been
+     * published.
      * @see MacroRecorder
      * @see CommandParser
-     * @see #expectEvent
+     * @see #expectNotification
      */
     private boolean commandLine(String line) {
         CommandParser cmdP = StaticRefs.throwIfNull(StaticRefs.getCommandParser());
@@ -206,14 +206,14 @@ public class MacroRunner implements EventListener {
         if (command instanceof SemiStatefulCommand) {
             // usually just checking whether its stateful or not is fine
             // however some that only implement semistateful may only do so to be stateful sometimes menaing they
-            // never fire an event
+            // never fire an notification
 
             // i wrote that then realised, subcommands will be the one who have statefulness recognized in some cases
             // so its basically imposible for us to check.
             // i mean i could go through each commands argument and see if a subcommand if a given command has stateful
             // but just for macro come on now
             if (CommandsManager.commandIsRunning()) {
-                expectEvent = true;
+                expectNotification = true;
                 return false;
             }
         }

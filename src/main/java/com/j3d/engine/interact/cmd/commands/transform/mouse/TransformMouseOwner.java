@@ -7,8 +7,8 @@ import com.j3d.engine.interact.input.mouse.MOwner;
 import com.j3d.engine.interact.input.mouse.MouseOwner;
 import com.j3d.engine.interact.input.mouse.SnapMouseOwner;
 import com.j3d.engine.math.ScreenPoint;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.payloads.ChangeCentreEventPayload;
+import com.j3d.engine.react.pubsub.NotificationType;
+import com.j3d.engine.react.pubsub.payloads.ChangeCentreNotification;
 import com.j3d.engine.scene.nodes.geometry.GPoint;
 import io.github.yetnt.utils.tuple.Pair;
 
@@ -159,9 +159,9 @@ public class TransformMouseOwner extends SnapMouseOwner {
         if (e.getButton() != MouseEvent.BUTTON1) return;
         // only 1 click
         if (e.getClickCount() != 2) return;
-        broadcast(
-                EventType.TRANSFORM_CHANGE_CENTRE,
-                new ChangeCentreEventPayload(
+        publish(
+                NotificationType.TRANSFORM_CHANGE_CENTRE,
+                new ChangeCentreNotification(
                         this,
                         getMouseLoc(e)
                 )

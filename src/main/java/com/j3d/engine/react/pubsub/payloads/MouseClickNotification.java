@@ -1,8 +1,8 @@
-package com.j3d.engine.react.events.payloads;
+package com.j3d.engine.react.pubsub.payloads;
 
 import com.j3d.engine.interact.input.mouse.AlwaysMouseOwner;
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
+import com.j3d.engine.react.pubsub.Notification;
+import com.j3d.engine.react.pubsub.NotificationType;
 
 import java.awt.event.MouseEvent;
 
@@ -11,14 +11,14 @@ import java.awt.event.MouseEvent;
  * <p>
  *     This stores the {@link MouseEvent} that occurred.
  * </p>
- * @see EventType#MOUSE_CLICKED
+ * @see NotificationType#MOUSE_CLICKED
  * @see AlwaysMouseOwner
  * @author Lehlogonolo Poole
  */
-public class MouseClickPayload extends EventPayload<AlwaysMouseOwner> {
+public class MouseClickNotification extends Notification<AlwaysMouseOwner> {
     private final MouseEvent event;
 
-    public MouseClickPayload(AlwaysMouseOwner owner, MouseEvent event) {
+    public MouseClickNotification(AlwaysMouseOwner owner, MouseEvent event) {
         super(owner);
         this.event = event;
     }

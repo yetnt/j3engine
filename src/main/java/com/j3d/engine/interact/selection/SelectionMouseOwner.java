@@ -4,8 +4,8 @@ import com.j3d.StaticRefs;
 import com.j3d.engine.interact.input.mouse.MOwner;
 import com.j3d.engine.interact.input.mouse.MouseOwner;
 import com.j3d.engine.math.ScreenPoint;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.payloads.SelectionEventPayload;
+import com.j3d.engine.react.pubsub.NotificationType;
+import com.j3d.engine.react.pubsub.payloads.SelectionNotification;
 import com.j3d.engine.scene.SceneManager;
 import com.j3d.engine.scene.nodes.geometry.GObject;
 import com.j3d.ui.engine.floating.properties.PropertiesPanel;
@@ -67,7 +67,7 @@ public class SelectionMouseOwner extends MouseOwner {
             StaticRefs.getLog().println("Final Selection Area: " + selectionArea[0] + " to " + selectionArea[1]);
             HashSet<GObject> selected = StaticRefs.throwIfNull(StaticRefs.getSceneManager()).getSelected();
             getLog().println("Selected " + selected.size() + " objects.");
-            broadcast(EventType.X_SELECTED, new SelectionEventPayload(this, selected, selectionArea, SelectionUI.inferredSelection));
+            publish(NotificationType.X_SELECTED, new SelectionNotification(this, selected, selectionArea, SelectionUI.inferredSelection));
 
             SelectionManager.selectionMouseOwner.clearSelectionSquare();
             PropertiesPanel.load();

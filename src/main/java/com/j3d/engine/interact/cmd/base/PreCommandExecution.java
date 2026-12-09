@@ -1,7 +1,7 @@
 package com.j3d.engine.interact.cmd.base;
 
-import com.j3d.engine.react.events.EventEmitterInterface;
-import com.j3d.engine.react.events.EventReactor;
+import com.j3d.engine.react.pubsub.PublisherInterface;
+import com.j3d.engine.react.pubsub.EphemeralSubscriber;
 import com.j3d.ui.SafeJLabel;
 import io.github.yetnt.utils.tuple.SamePair;
 
@@ -30,7 +30,7 @@ public sealed interface PreCommandExecution permits SelectionPreCondition {
      * {@link #getEventEmitterToAttachTo()}.
      * @return The event reactor to run.
      */
-    EventReactor getPassListener();
+    EphemeralSubscriber getPassListener();
 
     /**
      * The event to fire if the condition is false.
@@ -39,13 +39,13 @@ public sealed interface PreCommandExecution permits SelectionPreCondition {
      * logic that implementors need to implement.
      * @return The event reactor to run.
      */
-    EventReactor getFailListener();
+    EphemeralSubscriber getFailListener();
 
     /**
-     * The {@link EventEmitterInterface} which the {@link #getPassListener()} will attach to.
-     * @return The event emitter to attach to.
+     * The {@link PublisherInterface} which the {@link #getPassListener()} will attach to.
+     * @return The notification publisher to attach to.
      */
-    EventEmitterInterface getEventEmitterToAttachTo();
+    PublisherInterface getEventEmitterToAttachTo();
 
     /**
      * The text to display to the user via {@link SafeJLabel#setText(String)} when the condition is
@@ -63,9 +63,9 @@ public sealed interface PreCommandExecution permits SelectionPreCondition {
 
     /**
      * Executes the pre-command condition check.
-     * If the condition is not met, it displays a message to the user and attaches the pass listener
-     * to the appropriate event emitter, waiting for the condition to be met.
-     * If the condition is met, it immediately triggers the pass listener.
+     * If the condition is not met, it displays a message to the user and attaches the pass subscriber
+     * to the appropriate notification publisher, waiting for the condition to be met.
+     * If the condition is met, it immediately triggers the pass subscriber.
      * @param logLabel The {@link SafeJLabel} to display messages to the user.
      * @return {@code true} if the condition was met immediately, {@code false} otherwise.
      */
@@ -73,12 +73,12 @@ public sealed interface PreCommandExecution permits SelectionPreCondition {
         if (!getCondition().get()) {
             logLabel.setText(getLogText().getFirst(), -1);
             logLabel.setLower(getLogText().getSecond(), -1);
-            if (!getEventEmitterToAttachTo().isAttached(getPassListener()))
-                getEventEmitterToAttachTo().attachListener(getPassListener());
+            if (!getEventEmitterToAttachTo().isSubscribed(getPassListener()))
+                getEventEmitterToAttachTo().subscribe(getPassListener());
             return false;
         }
         else {
-            getPassListener().onEvent(null, null);
+            getPassListener().onNotif(null, null);
             return true;
         }
     }

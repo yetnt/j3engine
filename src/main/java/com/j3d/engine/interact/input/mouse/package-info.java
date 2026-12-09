@@ -40,7 +40,7 @@
  * <ul>
  *     <li>
  *         {@link com.j3d.engine.interact.input.mouse.MouseOwner}, the main guy. extends {@link java.awt.event.MouseAdapter} and implements
- *         {@link com.j3d.engine.react.events.EventEmitterInterface}, and is the base class for all other mouse owners.
+ *         {@link PublisherInterface}, and is the base class for all other mouse owners.
  *     </li>
  *     <li>
  *         {@link com.j3d.engine.interact.input.mouse.Mouse}, a simple object holding an x, y and deltas. Any MouseOwner which
@@ -66,7 +66,7 @@
  *         mid points, etc..
  *     </li>
  *     <li>
- *         {@link com.j3d.engine.react.events.payloads.SnapPayload} , a payload class used to carry information about a snap
+ *         {@link SnapNotification} , a payload class used to carry information about a snap
  *         event, such as the snapped point and the type of snap.
  *     </li>
  * </ul>
@@ -99,3 +99,6 @@
  * </ul>
  */
 package com.j3d.engine.interact.input.mouse;
+
+import com.j3d.engine.react.pubsub.PublisherInterface;
+import com.j3d.engine.react.pubsub.payloads.SnapNotification;

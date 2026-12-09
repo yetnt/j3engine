@@ -16,10 +16,10 @@ import com.j3d.engine.interact.cmd.commands.measure.MeasureCmd;
 import com.j3d.engine.interact.cmd.commands.transform.TransformCmd;
 import com.j3d.engine.interact.cmd.commands.transform.qtrans.QuickTranslateCmd;
 import com.j3d.engine.interact.cmd.commands.uicmd.UICmd;
-import com.j3d.engine.react.events.EventEmitter;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.payloads.CommandFiredPayload;
-import com.j3d.engine.react.events.payloads.StatefulCommandCompletedPayload;
+import com.j3d.engine.react.pubsub.Publisher;
+import com.j3d.engine.react.pubsub.NotificationType;
+import com.j3d.engine.react.pubsub.payloads.CommandFiredNotification;
+import com.j3d.engine.react.pubsub.payloads.StatefulCommandCompletedNotification;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +35,7 @@ import java.util.List;
  * @see Command
  * @see CommandsManager
  */
-public class Commands extends EventEmitter {
+public class Commands extends Publisher {
 
     public DebugCmd debug = new DebugCmd();
     public TransformCmd transform = new TransformCmd();
@@ -92,9 +92,9 @@ public class Commands extends EventEmitter {
             Object[] args,
             ArrayList<TaggedArgValue<?>> taggedArgs
     ) {
-        broadcast(
-                EventType.COMMAND_FIRED,
-                new CommandFiredPayload(cmd, invoker, aliasUsed, args, taggedArgs)
+        publish(
+                NotificationType.COMMAND_FIRED,
+                new CommandFiredNotification(cmd, invoker, aliasUsed, args, taggedArgs)
         );
     }
 
@@ -102,9 +102,9 @@ public class Commands extends EventEmitter {
             SemiStatefulCommand statefulCommand,
             boolean userHitEnter
     ) {
-        broadcast(
-                EventType.STATEFUL_COMMAND_COMPLETED,
-                new StatefulCommandCompletedPayload(statefulCommand, userHitEnter)
+        publish(
+                NotificationType.STATEFUL_COMMAND_COMPLETED,
+                new StatefulCommandCompletedNotification(statefulCommand, userHitEnter)
         );
     }
 }

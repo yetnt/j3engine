@@ -1,11 +1,8 @@
 package com.j3d.errors;
 
 import com.j3d.StaticRefs;
-import com.j3d.engine.react.events.CapableEventEmitter;
-import com.j3d.engine.react.events.CapableEventListener;
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.payloads.EmittedErrorEventPayload;
+import com.j3d.engine.react.pubsub.*;
+import com.j3d.engine.react.pubsub.payloads.EmittedErrorNotification;
 import com.j3d.errors.severity.*;
 import com.j3d.ui.engine.J3Splash;
 import io.github.yetnt.utils.tuple.Pair;
@@ -27,7 +24,7 @@ import java.util.ArrayList;
  * @see J3ErrSeverity
  * @author Lehlogonolo Poole
  */
-public final class ErrorHandler extends CapableEventEmitter<Boolean> {
+public final class ErrorHandler extends CapablePublisher<Boolean> {
 
     public ErrorHandler() {
         super(Boolean.class);
@@ -154,34 +151,34 @@ public final class ErrorHandler extends CapableEventEmitter<Boolean> {
     }
 
     /**
-     * Broadcasts an {@link EventType#EMITTED_ERROR} event to registered listeners before re-throwing the error.
+     * Broadcasts an {@link NotificationType#EMITTED_ERROR} event to registered listeners before re-throwing the error.
      * <p>
      * Unlike {@link #handleThenThrow(J3DError)},  this method uses
-     * {@link CapableEventEmitter} to query registered {@link CapableEventListener} instances via
-     * {@link #capableBroadcast(EventType, EventPayload)}.
+     * {@link CapablePublisher} to query registered {@link CapableSubscriber} instances via
+     * {@link #capablePublish(NotificationType, Notification)}.
      * </p>
      * <p>
      * This allows listeners to intercept the error and return a {@link Boolean} response indicating whether
      * standard handling should be suppressed or executed:
      * <ul>
-     *     <li>If no {@link CapableEventListener} is present to intercept the event, it falls back to {@link #handleThenThrow(J3DError)}.</li>
-     *     <li>If a listener intercepts the event, its boolean result dictates subsequent handling before throwing.</li>
+     *     <li>If no {@link CapableSubscriber} is present to intercept the event, it falls back to {@link #handleThenThrow(J3DError)}.</li>
+     *     <li>If a subscriber intercepts the event, its boolean result dictates subsequent handling before throwing.</li>
      * </ul>
-     * If the listener return a boolean {@code true} result, the error is considered handled and is never thrown
+     * If the subscriber return a boolean {@code true} result, the error is considered handled and is never thrown
      * </p>
      *
-     * @param err The {@link J3DError} instance to be emitted and thrown.
+     * @param err The {@link J3DError} instance to be published and thrown.
      * @throws J3DError The error passed in, thrown after event emission and handling.
-     * @see CapableEventEmitter
-     * @see CapableEventListener
-     * @see EmittedErrorEventPayload
+     * @see CapablePublisher
+     * @see CapableSubscriber
+     * @see EmittedErrorNotification
      * @see #handleThenThrow(J3DError)
-     * @implSpec For {@link CapableEventListener}, the error is only considered "handled" if the listener returns
+     * @implSpec For {@link CapableSubscriber}, the error is only considered "handled" if the subscriber returns
      * a boolean {@code true} value.
      * @implNote To allow shit that might want to intercept an error that it doesn't have control over but it may cause
      */
     public void emitThenThrow(J3DError err) throws J3DError {
-        Pair<CapableEventListener<Boolean>, Boolean> t = capableBroadcast(EventType.EMITTED_ERROR, new EmittedErrorEventPayload(this, err));
+        Pair<CapableSubscriber<Boolean>, Boolean> t = capablePublish(NotificationType.EMITTED_ERROR, new EmittedErrorNotification(this, err));
         if (t == null) {
             handleThenThrow(err);
             return;

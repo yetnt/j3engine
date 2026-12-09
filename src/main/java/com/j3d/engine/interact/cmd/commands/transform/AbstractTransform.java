@@ -17,10 +17,10 @@ import com.j3d.engine.interact.input.keyboard.J3Key;
 import com.j3d.engine.math.ScreenPoint;
 import com.j3d.engine.math.matrix.Vector3;
 import com.j3d.engine.react.actions.VoidAction;
-import com.j3d.engine.react.events.EventListener;
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.payloads.ChangeCentreEventPayload;
+import com.j3d.engine.react.pubsub.Notification;
+import com.j3d.engine.react.pubsub.NotificationType;
+import com.j3d.engine.react.pubsub.Subscriber;
+import com.j3d.engine.react.pubsub.payloads.ChangeCentreNotification;
 import com.j3d.engine.scene.SceneManager;
 import com.j3d.engine.scene.nodes.Thing;
 import com.j3d.engine.scene.nodes.geometry.*;
@@ -83,7 +83,7 @@ import java.util.stream.Stream;
  * @see ScaleSelection
  * @see RotateSelection
  */
-public abstract class AbstractTransform extends Subcommand implements KeyedStatefulCommand, EventListener {
+public abstract class AbstractTransform extends Subcommand implements KeyedStatefulCommand, Subscriber {
 
     /** A unique ID for the UI overlay drawn by the sceneManager during the transform state. */
     protected UUID overlapId;
@@ -142,12 +142,12 @@ public abstract class AbstractTransform extends Subcommand implements KeyedState
         this.gearTrain = gearTrain;
         this.gear = newGearKey(commandName);
         keys.add(gear);
-        mouseOwner.attachListener(this);
+        mouseOwner.subscribe(this);
     }
 
     @Override
-    public <K> void onEvent(EventType event, EventPayload<K> properties) {
-        if (event == EventType.TRANSFORM_CHANGE_CENTRE && properties instanceof ChangeCentreEventPayload cce) {
+    public <K> void onNotif(NotificationType notificationType, Notification<K> notification) {
+        if (notificationType == NotificationType.TRANSFORM_CHANGE_CENTRE && notification instanceof ChangeCentreNotification cce) {
             // sort closest to the camera
             ArrayList<GPoint> points = new ArrayList<>();
             ScreenPoint target = cce.getMousePos();

@@ -3,10 +3,10 @@ package com.j3d.engine.scene.nodes.geometry;
 import com.j3d.StaticRefs;
 import com.j3d.engine.geometry.Segment;
 import com.j3d.engine.math.matrix.Vector3;
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.IdempotentEventListener;
-import com.j3d.engine.react.events.payloads.GPointMovedEvent;
+import com.j3d.engine.react.pubsub.Notification;
+import com.j3d.engine.react.pubsub.NotificationType;
+import com.j3d.engine.react.pubsub.IdempotentSubscriber;
+import com.j3d.engine.react.pubsub.payloads.GPointMovedNotification;
 import com.j3d.engine.scene.copy.CopyProperties;
 import com.j3d.engine.scene.copy.InvalidCopyException;
 import com.j3d.engine.scene.draw.RenderState;
@@ -41,7 +41,7 @@ import java.util.stream.Collectors;
  * @see GTri
  */
 public final class GLine extends GObject implements
-        HasParents<GTri>, IdempotentEventListener<GPointMovedEvent, Vector3>,
+        HasParents<GTri>, IdempotentSubscriber<GPointMovedNotification, Vector3>,
         DecomposeWhenDrawn<Segment>, GHasList {
     /**
      * The startpoint of this line
@@ -87,14 +87,14 @@ public final class GLine extends GObject implements
         setPivot(A.getPivot().add(B.getPivot()).div(2));
 
         if (isFake()) return;
-        A.attachListener(this);
+        A.subscribe(this);
         A.addParent(this);
-        B.attachListener(this);
+        B.subscribe(this);
         B.addParent(this);
 
         StaticRefs.throwIfNull(StaticRefs.getSceneManager()).hasNoParent(this);
         A.addParent(this);
-        B.attachListener(this);
+        B.subscribe(this);
         addProps();
     }
 
@@ -183,9 +183,9 @@ public final class GLine extends GObject implements
     }
 
     @Override
-    public void onEvent(EventType event, EventPayload properties) {
-        if (event == EventType.GPOINT_RECALC_PIVOT && properties instanceof GPointMovedEvent p)
-            handlePossibleDuplicates(event, p);
+    public void onNotif(NotificationType notificationType, Notification notification) {
+        if (notificationType == NotificationType.GPOINT_RECALC_PIVOT && notification instanceof GPointMovedNotification p)
+            handlePossibleDuplicates(notificationType, p);
     }
 
     @Override
@@ -194,7 +194,7 @@ public final class GLine extends GObject implements
     }
 
     @Override
-    public void handlePossibleDuplicates(EventType type, GPointMovedEvent payload) {
+    public void handlePossibleDuplicates(NotificationType type, GPointMovedNotification payload) {
         Vector3 piv = getA().getPivot().add(getB().getPivot()).div(2);
         if (!piv.equals(getDupeObjectToCheck())) {
             setPivot(piv);
@@ -239,8 +239,8 @@ public final class GLine extends GObject implements
             pointsList.forEach(point -> {
                 if (point != null) {
                     point.explode(this);
-                    detachListener(point);
-                    point.detachListener(this);
+                    unsubscribe(point);
+                    point.unsubscribe(this);
                 }
             });
             StaticRefs.throwIfNull(StaticRefs.getSceneManager()).hasParent(this);

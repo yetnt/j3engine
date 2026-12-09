@@ -5,7 +5,7 @@ import com.j3d.StaticRefs;
 import com.j3d.engine.interact.InteractionException;
 import com.j3d.engine.interact.selection.SelectionMouseOwner;
 import com.j3d.engine.math.ScreenPoint;
-import com.j3d.engine.react.events.*;
+import com.j3d.engine.react.pubsub.*;
 import com.j3d.ui.engine.EngineFrame;
 import io.github.yetnt.utils.builders.InlineHTML;
 import org.jetbrains.annotations.NotNull;
@@ -17,17 +17,17 @@ import java.util.ArrayList;
 
 /**
  * MouseOwner is a class which represents an entity that can own the mouse input in the sceneManager. It extends {@link MouseAdapter}
- * to allow it to handle mouse events and implements {@link EventEmitterInterface}
+ * to allow it to handle mouse events and implements {@link PublisherInterface}
  * to allow it to broadcast events to registered listeners.
  * @see MouseAdapter
- * @see EventEmitterInterface
+ * @see PublisherInterface
  * @see EngineFrame
  * @author Lehlogonolo Poole
  * @implSpec Implementors are meant to check whether they have ownership or not using {@link #isNotOwner()},
  * since all MouseOwners are registered within {@link EngineFrame} and all get called. This does mean one
  * who does not check whether they are the owner or not, can execute regardless. (system of trust typa stuff)
  */
-public class MouseOwner extends MouseAdapter implements EventEmitterInterface {
+public class MouseOwner extends MouseAdapter implements PublisherInterface {
 
     /**
      * The threshold for the click delay, used to differentiate between a click and a drag.
@@ -40,7 +40,7 @@ public class MouseOwner extends MouseAdapter implements EventEmitterInterface {
     /**
      * All registered EventListeners
      */
-    protected ArrayList<EventListener> registered = new ArrayList<>();
+    protected ArrayList<Subscriber> registered = new ArrayList<>();
     /**
      * The owner of the mouse input, used to determine if the current MouseOwner is the owner of the mouse input in the sceneManager.
      */
@@ -270,27 +270,27 @@ public class MouseOwner extends MouseAdapter implements EventEmitterInterface {
     }
 
     @Override
-    public void attachListener(EventListener event) {
-        EventEmitter.genericAttach(registered, event);
+    public void subscribe(Subscriber event) {
+        Publisher.genericSubscribe(registered, event);
     }
 
     @Override
-    public void detachListener(EventListener event) {
-        EventEmitter.genericDetach(registered, event);
+    public void unsubscribe(Subscriber event) {
+        Publisher.genericUnsubscribe(registered, event);
     }
 
     @Override
-    public void detachAll() {
-        EventEmitter.genericDetachAll(registered);
+    public void unsubscribeAll() {
+        Publisher.genericUnsubscribeAll(registered);
     }
 
     @Override
-    public <K> void broadcast(EventType eventType, EventPayload<K> properties) {
-        EventEmitter.genericBroadcast(registered, eventType, properties);
+    public <K> void publish(NotificationType notificationType, Notification<K> properties) {
+        Publisher.genericPublish(registered, notificationType, properties);
     }
 
     @Override
-    public boolean isAttached(EventListener e) {
+    public boolean isSubscribed(Subscriber e) {
         return registered.contains(e);
     }
 }

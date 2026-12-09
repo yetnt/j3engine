@@ -2,7 +2,7 @@ package com.j3d.engine.scene.nodes.geometry;
 
 import com.j3d.engine.geometry.Pure;
 import com.j3d.engine.math.matrix.Vector3;
-import com.j3d.engine.react.events.*;
+import com.j3d.engine.react.pubsub.*;
 import com.j3d.engine.scene.SceneObject;
 import com.j3d.engine.scene.SceneObjectTags;
 import com.j3d.engine.scene.copy.CanCopy;
@@ -29,19 +29,19 @@ import java.util.UUID;
  * and {@link GTri} as these form the base objects and cannot be broken
  * down further.
  * <p>
- *     Any GObject also has event listening and emitting capabilities
- *     as an extender of {@link EventEmitter} and an implementor of
- *     {@link EventListener}. It is up to the child classes to decide
- *     which events it wants to listen to or emit.
+ *     Any GObject also has notification publishing and subscribing capabilities
+ *     as an extender of {@link Publisher} and an implementor of
+ *     {@link Subscriber}. It is up to the child classes to decide
+ *     which events it wants to subscribe to or publish.
  * </p>
  * @author Lehlogonolo Poole
- * @see EventListener
- * @see EventEmitter
+ * @see Subscriber
+ * @see Publisher
  * @see GPoint
  * @see GLine
  * @see GTri
  */
-public abstract sealed class GObject extends EventEmitterAndListener implements CanCopy, SceneObject
+public abstract sealed class GObject extends PubAndSub implements CanCopy, SceneObject
 permits GPoint, GLine, GTri, GCurve, GPolygon, GPolyline {
     protected Color col = Color.BLACK;
     /**
@@ -123,7 +123,7 @@ permits GPoint, GLine, GTri, GCurve, GPolygon, GPolyline {
      * @implNote This is meant to be overriden by inheritors.
      */
     public boolean deleteSelf() {
-        this.detachAll();
+        this.unsubscribeAll();
         return false;
     }
 
@@ -208,11 +208,11 @@ permits GPoint, GLine, GTri, GCurve, GPolygon, GPolyline {
 
     /**
      * @implSpec Child classes are required to override this if they want
-     * actual event capabilites. GObject overrides purely to accept the
-     * {@link EventListener} contract with no implementation.
+     * actual subscribing capabilites. GObject overrides purely to accept the
+     * {@link Subscriber} contract with no implementation.
      */
     @Override
-    public void onEvent(EventType event, EventPayload properties) {
+    public void onNotif(NotificationType notificationType, Notification notification) {
 
     }
 

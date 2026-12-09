@@ -44,25 +44,23 @@ a single window app and i dont intend on changing it.
 
 `StaticRefs` and `StaticConfig` are here to stay.
 
-### Events
+### Notifications (Pub/Sub)
 
-Unlike your usual event emitter and listeners with a "bus", J3Engine uses a more direction approach where:
+`Foo` extends `Publisher`
 
-`Foo` extends `EventEmitter`
+`Foo` may decide any time to `publish()` an `NotificationType.FOO_UPDATED` notification, with a payload class of `FooUpdatedPayloadEvent`
 
-`Foo` may decide any time to `broadcast()` an `EventType.FOO_UPDATED` event, with a payload class of `FooUpdatedPayloadEvent`
+`Bar` implements `Subscriber`
 
-`Bar` implements `EventListener`
+`Bar` attaches itself to a `Foo` instance to subscribe to.
 
-`Bar` attaches itself to a `Foo` instance to listen to.
+`Bar` handles `NotificationType.FOO_UPDATED` in it's `onNotif()` contract
 
-`Bar` handles `EventType.FOO_UPDATED` in it's `onEvent()` contract
+This gives the subscribers the reliability of knowing exactly what they are listening for
+and where. `Foo` the publisher, is the one which holds all the subscribers to `publish()` it's notifications
+to, meaning `Bar` needs to call `Foo.subscribe(Bar)` 
 
-This gives the listeners the reliability of knowing exactly what they are listening for
-and where. `Foo` the emitter, is the one which holds all the listeners to `broadcast()` it's events
-to, meaning `Bar` needs to call `Foo.attachListener()` 
-
-Events are more so domain specific and not general "engine" events, examples include:
+Notifications are more so domain specific and not general "engine" events type of thing, examples include:
 
 - `COMMAND_FIRED` : A command was fired. It may have exited early or possibly failed to succeed, but it was fired
 - `SETTINGS_CODE_UPDATED` : An event primarily used by Settings' panel classes such as to listen
@@ -71,7 +69,7 @@ for when the engine changes a setting and the panel such as a panel with a JSpin
 that it has moved.
 
 The only real caveat of this, is that you have to know `Foo` before hand. As in you must know
-the class and the instance of that class that will fire a specific event.
+the class and the instance of that class that will publish a specific notification.
 
 ### Actions
 
@@ -150,7 +148,7 @@ a composite... thing. It can be a solid meaning it's confirmed to be a closed vo
 - A single `Thing`, contains multiple `GObject`s. A `GObject` is the base class for the following:
   - `GPoint` : A point. Honestly i think this needs its own section because, most if not all 
   transformations are applied to a `GPoint`'s `Vector3` position. Applying a change to anything
-  almost certainly means finding it's constituent `GPoint`. It even emits [Events](#events) to alert
+  almost certainly means finding it's constituent `GPoint`. It even publishes [Notifications](#notifications-pubsub) to alert
   geometry which may reference it
   - `GLine` : a line which references 2 start and end points.
   - `GCurve` : A Bézier curve from 3 points. It references 3 GPoint(s)

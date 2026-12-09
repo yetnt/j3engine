@@ -105,7 +105,7 @@ public class DocsFrame extends javax.swing.JFrame {
     
     /**
      * Initializes the JTree component for displaying help document headers.
-     * It sets up the tree's UI, creates a root node, and adds a mouse listener
+     * It sets up the tree's UI, creates a root node, and adds a mouse subscriber
      * to handle double-click events for navigating to header content.
      * @param title The title for the root node of the help tree.
      */

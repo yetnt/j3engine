@@ -1,9 +1,9 @@
-package com.j3d.engine.react.events.payloads;
+package com.j3d.engine.react.pubsub.payloads;
 
 import com.j3d.engine.interact.cmd.base.SemiStatefulCommand;
 import com.j3d.engine.interact.cmd.base.StatefulCommand;
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
+import com.j3d.engine.react.pubsub.Notification;
+import com.j3d.engine.react.pubsub.NotificationType;
 
 /**
  * Event payload for when a {@link StatefulCommand} has completed its execution.
@@ -11,16 +11,16 @@ import com.j3d.engine.react.events.EventType;
  *     This stores the {@link StatefulCommand} that completed and the {@link CompletionType}
  *     indicating how it completed (e.g., by user pressing Enter or by being cancelled).
  * </p>
- * @see EventType#STATEFUL_COMMAND_COMPLETED
+ * @see NotificationType#STATEFUL_COMMAND_COMPLETED
  * @see StatefulCommand
  * @see CompletionType
  * @author Lehlogonolo Poole
  */
-public class StatefulCommandCompletedPayload extends EventPayload<SemiStatefulCommand> {
+public class StatefulCommandCompletedNotification extends Notification<SemiStatefulCommand> {
 
     private final CompletionType completionType;
 
-    public StatefulCommandCompletedPayload(SemiStatefulCommand e, boolean userHitEnter) {
+    public StatefulCommandCompletedNotification(SemiStatefulCommand e, boolean userHitEnter) {
         super(e);
         completionType = userHitEnter ? CompletionType.ENTER : CompletionType.CANCEL;
     }

@@ -1,8 +1,8 @@
 package com.j3d.gen.guide;
 
 import com.j3d.StaticRefs;
-import com.j3d.engine.react.events.*;
-import com.j3d.engine.react.events.payloads.GuideInfoClosingPayload;
+import com.j3d.engine.react.pubsub.*;
+import com.j3d.engine.react.pubsub.payloads.GuideInfoClosingNotification;
 import com.j3d.ui.theme.J3DTheme;
 import io.github.yetnt.utils.builders.InlineHTML;
 import org.intellij.lang.annotations.MagicConstant;
@@ -15,44 +15,44 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.UUID;
 
-public class GuideInfo extends EventEmitterAndListener {
+public class GuideInfo extends PubAndSub {
 
     private final ArrayList<Component> components = new ArrayList<>();
-    private EventEmitterInterface listeningTo;
+    private PublisherInterface listeningTo;
     private final UUID id = UUID.randomUUID();
 
     /**
      * Handles incoming events.
      * @implSpec Implementors, are expected to override this method to handle the specific event they have
-     * passed into {@link #GuideInfo(EventEmitterInterface)}) specifically to call {@link #close()} when
+     * passed into {@link #GuideInfo(PublisherInterface)}) specifically to call {@link #close()} when
      * they are satisfied.
      *
-     * @param <K> The type of the emitter associated with the event.
-     * @param event The type of event that occurred.
-     * @param properties The payload containing data related to the event.
+     * @param <K> The type of the publisher associated with the event.
+     * @param notificationType The type of event that occurred.
+     * @param notification The payload containing data related to the event.
      */
     @Override
-    public <K> void onEvent(EventType event, EventPayload<K> properties) {
+    public <K> void onNotif(NotificationType notificationType, Notification<K> notification) {
 
     }
 
     /**
-     * Constructs a new GuideInfo instance, setting up the event emitter it should listen to.
-     * @param listeningTo The EventEmitterInterface instance to listen for events from.
+     * Constructs a new GuideInfo instance, setting up the notification publisher it should subscribe to.
+     * @param listeningTo The PublisherInterface instance to listen for events from.
      */
-    public GuideInfo(EventEmitterInterface listeningTo) {
+    public GuideInfo(PublisherInterface listeningTo) {
         this.listeningTo = listeningTo;
     }
 
     /**
      * Attaches listeners for this guide. It attaches itself to the provided GuideFlow
-     * and also attaches itself as a listener to the `listeningTo` EventEmitterInterface, if set.
-     * @param f The GuideFlow to which this GuideInfo should attach its listener.
+     * and also attaches itself as a subscriber to the `listeningTo` PublisherInterface, if set.
+     * @param f The GuideFlow to which this GuideInfo should attach its subscriber.
      */
     void attachListeners(GuideFlow f) {
-        this.attachListener(f);
+        this.subscribe(f);
         if (listeningTo != null)
-            listeningTo.attachListener(this);
+            listeningTo.subscribe(this);
     }
 
     /**
@@ -66,23 +66,23 @@ public class GuideInfo extends EventEmitterAndListener {
 
     /**
      * Initiates the closing process for this guide step.
-     * It broadcasts a {@link EventType#GUIDE_CLOSING} event with a {@link GuideInfoClosingPayload}.
+     * It broadcasts a {@link NotificationType#GUIDE_CLOSING} event with a {@link GuideInfoClosingNotification}.
      */
     public void  close() {
         // fire event
-        broadcast(EventType.GUIDE_CLOSING, new GuideInfoClosingPayload(this));
+        publish(NotificationType.GUIDE_CLOSING, new GuideInfoClosingNotification(this));
     }
     /**
      * Cleans up the guide step by removing all associated UI components
-     * from the adapter and detaching itself as a listener from the `listeningTo`
-     * EventEmitterInterface, if it was attached.
+     * from the adapter and detaching itself as a subscriber from the `listeningTo`
+     * PublisherInterface, if it was attached.
      */
     public void breakdown() {
         // remove components
         components.forEach(StaticRefs.throwIfNull(StaticRefs.getMainFrame()).getGuideManager().getAdapter()::remove);
-        // remove listener
+        // remove subscriber
         if (listeningTo != null)
-            listeningTo.detachListener(this);
+            listeningTo.unsubscribe(this);
     }
 
     /**

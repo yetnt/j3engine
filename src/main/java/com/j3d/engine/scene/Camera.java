@@ -4,9 +4,9 @@ import com.j3d.engine.math.matrix.MatrixMath;
 import com.j3d.engine.math.matrix.Vector3;
 import com.j3d.engine.math.plane.NormalPlane;
 import com.j3d.engine.math.rot.Rotation;
-import com.j3d.engine.react.events.EventEmitter;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.payloads.CameraUpdatedEventPayload;
+import com.j3d.engine.react.pubsub.NotificationType;
+import com.j3d.engine.react.pubsub.Publisher;
+import com.j3d.engine.react.pubsub.payloads.CameraUpdatedNotification;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
@@ -22,7 +22,7 @@ import org.jetbrains.annotations.NotNull;
  * @see Vector3
  * @see MatrixMath
  */
-public final class Camera extends EventEmitter {
+public final class Camera extends Publisher {
 
     /**
      * The 3D position of the camera in the world (c).
@@ -92,7 +92,7 @@ public final class Camera extends EventEmitter {
      * @param position The new position for the camera.
      */
     public Camera setPosition(Vector3 position) {
-        broadcast(EventType.CAMERA_MOVED, new CameraUpdatedEventPayload(position, getRotation()));
+        publish(NotificationType.CAMERA_MOVED, new CameraUpdatedNotification(position, getRotation()));
         return setPositionNoEvent(position);
     }
 
@@ -114,7 +114,7 @@ public final class Camera extends EventEmitter {
      * @param rotation The new rotation for the camera.
      */
     public Camera setRotation(Rotation rotation) {
-        broadcast(EventType.CAMERA_MOVED, new CameraUpdatedEventPayload(getPosition(), rotation));
+        publish(NotificationType.CAMERA_MOVED, new CameraUpdatedNotification(getPosition(), rotation));
         return setRotationNoEvent(rotation);
     }
 
@@ -249,6 +249,6 @@ public final class Camera extends EventEmitter {
     }
 
     public void event() {
-        broadcast(EventType.CAMERA_MOVED, new CameraUpdatedEventPayload(getPosition(), getRotation()));
+        publish(NotificationType.CAMERA_MOVED, new CameraUpdatedNotification(getPosition(), getRotation()));
     }
 }

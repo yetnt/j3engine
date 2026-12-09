@@ -4,8 +4,8 @@
  */
 package com.j3d.ui.settings.panels;
 
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
+import com.j3d.engine.react.pubsub.Notification;
+import com.j3d.engine.react.pubsub.NotificationType;
 import com.j3d.gen.settings.types.ComplexSetting;
 import com.j3d.ui.theme.J3DTheme;
 import io.github.yetnt.utils.functional.function.TriFunction;
@@ -115,7 +115,7 @@ public final class PopoutSPanel<T> extends AbstractPanel<ComplexSetting<T>, T> {
     // End of variables declaration//GEN-END:variables
 
     @Override
-    public <K> void onEvent(EventType event, EventPayload<K> properties) {
+    public <K> void onNotif(NotificationType notificationType, Notification<K> notification) {
         return;
     }
 }

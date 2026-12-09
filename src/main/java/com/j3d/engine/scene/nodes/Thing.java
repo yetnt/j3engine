@@ -7,10 +7,8 @@ import com.j3d.engine.react.actions.Action;
 import com.j3d.engine.react.actions.ConstructorAction;
 import com.j3d.engine.react.actions.DirtyVoidAction;
 import com.j3d.engine.react.actions.VoidAction;
-import com.j3d.engine.react.events.EventEmitter;
-import com.j3d.engine.react.events.EventListener;
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
+import com.j3d.engine.react.pubsub.*;
+import com.j3d.engine.react.pubsub.Subscriber;
 import com.j3d.engine.scene.SceneManager;
 import com.j3d.engine.scene.SceneObjectTags;
 import com.j3d.engine.scene.nodes.geometry.GLine;
@@ -231,10 +229,10 @@ public final class Thing implements SceneObjectList {
         if (l.getName().equals(Layer.BACKGROUND_ID)) {
             isBg = true;
             final Thing thisInstance = this;
-            Settings.sceneProperties.axisLength.attachListener(new EventListener() {
+            Settings.sceneProperties.axisLength.subscribe(new Subscriber() {
                 @Override
-                public <K> void onEvent(EventType event, EventPayload<K> properties) {
-                    if (event != EventType.SETTING_CODE_UPDATED && event != EventType.SUPDATED)
+                public <K> void onNotif(NotificationType notificationType, Notification<K> notification) {
+                    if (notificationType != NotificationType.SETTING_CODE_UPDATED && notificationType != NotificationType.SUPDATED)
                         return;
 
                     thisInstance.objects.clear();
@@ -311,7 +309,7 @@ public final class Thing implements SceneObjectList {
                 this.objects.addAll(objs1);
                 this.objects.addAll(objs2);
 
-                this.objects.forEach(EventEmitter::detachAll);
+                this.objects.forEach(Publisher::unsubscribeAll);
             }
 //            objects.stream()
 //                    .map(GObject::genericRenderStateList)

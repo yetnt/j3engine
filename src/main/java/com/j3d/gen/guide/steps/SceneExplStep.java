@@ -1,9 +1,9 @@
 package com.j3d.gen.guide.steps;
 
 import com.j3d.engine.interact.input.mouse.AlwaysMouseOwner;
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.payloads.MouseClickPayload;
+import com.j3d.engine.react.pubsub.Notification;
+import com.j3d.engine.react.pubsub.NotificationType;
+import com.j3d.engine.react.pubsub.payloads.MouseClickNotification;
 import com.j3d.gen.guide.Anchor;
 import com.j3d.gen.guide.GuideInfo;
 import com.j3d.gen.guide.GuidePanelAdapter;
@@ -58,10 +58,10 @@ public class SceneExplStep extends GuideInfo {
     }
 
     @Override
-    public <K> void onEvent(EventType event, EventPayload<K> properties) {
-        if (event == EventType.MOUSE_CLICKED) {
-            MouseClickPayload payload
-                    = (MouseClickPayload) properties;
+    public <K> void onNotif(NotificationType notificationType, Notification<K> notification) {
+        if (notificationType == NotificationType.MOUSE_CLICKED) {
+            MouseClickNotification payload
+                    = (MouseClickNotification) notification;
             MouseEvent e = payload.getEvent();
             if (e.getClickCount() != 2) return;
 

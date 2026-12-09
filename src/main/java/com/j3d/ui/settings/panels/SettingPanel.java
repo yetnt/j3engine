@@ -4,12 +4,12 @@
  */
 package com.j3d.ui.settings.panels;
 
-import com.j3d.engine.react.events.EventListener;
+import com.j3d.engine.react.pubsub.Subscriber;
 
 /**
  * An interface which represents a single setting panel.
  * @author ACER
  */
-public interface SettingPanel extends EventListener {
+public interface SettingPanel extends Subscriber {
     void calculate();
 }

@@ -193,7 +193,7 @@ public final class Settings implements SettingsParent {
         getChildrenRecursive(this)
                 .map(s -> (Setting<?>)s)
                 .forEach(s -> {
-                    s.detachAll();
+                    s.unsubscribeAll();
                     s.setValue(s.getDefaultValue());
                 });
     }

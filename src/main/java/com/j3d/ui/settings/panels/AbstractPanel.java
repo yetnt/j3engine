@@ -1,7 +1,7 @@
 package com.j3d.ui.settings.panels;
 
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
+import com.j3d.engine.react.pubsub.Notification;
+import com.j3d.engine.react.pubsub.NotificationType;
 import com.j3d.gen.settings.Setting;
 
 import javax.swing.*;
@@ -27,11 +27,11 @@ permits BooleanValueSPanel, ButtonGroupSPanel, EnterValueSPanel, NumberValueSPan
     public AbstractPanel(T setting) {
         super();
         this.setting = setting;
-        setting.attachListener(this);
+        setting.subscribe(this);
     }
 
     @Override
-    public <K> void onEvent(EventType event, EventPayload<K> properties) {
+    public <K> void onNotif(NotificationType notificationType, Notification<K> notification) {
 
     }
 

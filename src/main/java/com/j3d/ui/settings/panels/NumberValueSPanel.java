@@ -4,9 +4,9 @@
  */
 package com.j3d.ui.settings.panels;
 
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.payloads.SettingUpdatedPayload;
+import com.j3d.engine.react.pubsub.Notification;
+import com.j3d.engine.react.pubsub.NotificationType;
+import com.j3d.engine.react.pubsub.payloads.SettingUpdatedNotificaiton;
 import com.j3d.gen.settings.Setting;
 import com.j3d.gen.settings.types.DoubleSetting;
 import com.j3d.gen.settings.types.IntSetting;
@@ -161,9 +161,9 @@ public final class NumberValueSPanel<T extends Number> extends AbstractPanel<Set
 
 
     @Override
-    public <K> void onEvent(EventType event, EventPayload<K> properties) {
-        if (event != EventType.SETTING_CODE_UPDATED) return;
-        if (properties instanceof SettingUpdatedPayload<?> sp) {
+    public <K> void onNotif(NotificationType notificationType, Notification<K> notification) {
+        if (notificationType != NotificationType.SETTING_CODE_UPDATED) return;
+        if (notification instanceof SettingUpdatedNotificaiton<?> sp) {
             //noinspection unchecked
             jSlider1.setValue(toInt.apply((T) sp.getNewValue()));
             jSpinner1.setValue(sp.getNewValue());

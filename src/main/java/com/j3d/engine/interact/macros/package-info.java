@@ -1,5 +1,5 @@
 /**
- * Macros. Another insane use of {@link com.j3d.engine.react.events.EventListener}s
+ * Macros. Another insane use of {@link Subscriber}s
  * <h1>What?</h1>
  * <p>
  *     A Macro is defined to be a list of instructions that a user can do which is to be automated by the engine
@@ -43,3 +43,5 @@
  * </p>
  */
 package com.j3d.engine.interact.macros;
+
+import com.j3d.engine.react.pubsub.Subscriber;

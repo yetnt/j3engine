@@ -5,12 +5,12 @@ import com.j3d.engine.interact.cmd.CmdToken;
 import com.j3d.engine.interact.cmd.Invoker;
 import com.j3d.engine.interact.cmd.commands.macro.RecordCmd;
 import com.j3d.engine.math.ScreenPoint;
-import com.j3d.engine.react.events.EventListener;
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.payloads.CameraUpdatedEventPayload;
-import com.j3d.engine.react.events.payloads.CommandFiredPayload;
-import com.j3d.engine.react.events.payloads.SelectionEventPayload;
+import com.j3d.engine.react.pubsub.Notification;
+import com.j3d.engine.react.pubsub.NotificationType;
+import com.j3d.engine.react.pubsub.Subscriber;
+import com.j3d.engine.react.pubsub.payloads.CameraUpdatedNotification;
+import com.j3d.engine.react.pubsub.payloads.CommandFiredNotification;
+import com.j3d.engine.react.pubsub.payloads.SelectionNotification;
 import io.github.yetnt.utils.tuple.SamePair;
 
 import java.util.ArrayList;
@@ -20,9 +20,9 @@ import java.util.ArrayList;
  * <p>
  *     How it works is, it listens for the following events:
  *     <ul>
- *         <li>{@link EventType#CAMERA_MOVED} to track camera changes</li>
- *         <li>{@link EventType#COMMAND_FIRED} to track command invocations (only the base invocation since it'll have the subcommand as arguments)</li>
- *         <li>{@link EventType#X_SELECTED} to track selection</li>
+ *         <li>{@link NotificationType#CAMERA_MOVED} to track camera changes</li>
+ *         <li>{@link NotificationType#COMMAND_FIRED} to track command invocations (only the base invocation since it'll have the subcommand as arguments)</li>
+ *         <li>{@link NotificationType#X_SELECTED} to track selection</li>
  *     </ul>
  *     and simply formats them. The reverse of {@link MacroRunner}
  * </p>
@@ -30,13 +30,13 @@ import java.util.ArrayList;
  * @see MacroLine
  * @see MacroRunner
  * @see MacroUtils
- * @see EventType#COMMAND_FIRED
- * @see EventType#CAMERA_MOVED
- * @see EventType#X_SELECTED
+ * @see NotificationType#COMMAND_FIRED
+ * @see NotificationType#CAMERA_MOVED
+ * @see NotificationType#X_SELECTED
  *
  * @author Lehlogonolo Poole
  */
-public class MacroRecorder implements EventListener {
+public class MacroRecorder implements Subscriber {
 
     /**
      * The ordered list of instructions.
@@ -85,19 +85,19 @@ public class MacroRecorder implements EventListener {
     /**
      * Listens for the 3 events listed in the {@link MacroRecorder} doc and applies human readable formatting if the recorded class instance
      * does not provide a specialized macro-line method.
-     * @param event The type of event
-     * @param properties The given event payload
+     * @param notificationType The type of event
+     * @param notification The given event payload
      * @param <K> K.
      *
-     * @see EventType#X_SELECTED
-     * @see EventType#CAMERA_MOVED
-     * @see EventType#COMMAND_FIRED
+     * @see NotificationType#X_SELECTED
+     * @see NotificationType#CAMERA_MOVED
+     * @see NotificationType#COMMAND_FIRED
      */
     @Override
-    public <K> void onEvent(EventType event, EventPayload<K> properties) {
+    public <K> void onNotif(NotificationType notificationType, Notification<K> notification) {
         if (!running) return;
 
-        if (properties instanceof CommandFiredPayload payload) {
+        if (notification instanceof CommandFiredNotification payload) {
             Invoker invoker = payload.getInvoker();
 
             if (MacroUtils.commandsToIgnore.contains(payload.getCommand().getClass()))
@@ -106,13 +106,13 @@ public class MacroRecorder implements EventListener {
             if (invoker.isUser() || invoker.isEngine()) {
 
                 String line = CmdToken.toStr(payload.getArgsCopy());
-                MacroLine mLine = new MacroLine(InstructionType.COMMAND_EXEC, (payload.getEmitter().aliases.getFirst() + " " + line).trim());
+                MacroLine mLine = new MacroLine(InstructionType.COMMAND_EXEC, (payload.getPublisher().aliases.getFirst() + " " + line).trim());
 
                 instructions.add(mLine);
 
                 StaticRefs.getLog().println("\t -> [*MR-CMD] " + mLine);
             }
-        } else if (properties instanceof SelectionEventPayload selectionEventPayload) {
+        } else if (notification instanceof SelectionNotification selectionEventPayload) {
             SamePair<ScreenPoint> points = selectionEventPayload.getScreenPoints();
 
             String line = points.getFirst().toMacroPoint() + " -> " + points.getSecond().toMacroPoint() + " | " + selectionEventPayload.getInferredSelectionType().name();
@@ -121,7 +121,7 @@ public class MacroRecorder implements EventListener {
             instructions.add(mLine);
 
             StaticRefs.getLog().println("\t -> [*MR-SEL] " + mLine);
-        } else if (properties instanceof CameraUpdatedEventPayload cameraUpdatedEventPayload) {
+        } else if (notification instanceof CameraUpdatedNotification cameraUpdatedEventPayload) {
             // pos_xyz(x, y, z)
             String pos = "pos_xyz" + cameraUpdatedEventPayload.getPosition().toCommandPaletteString();
             // rot_pyr(y, p, r)

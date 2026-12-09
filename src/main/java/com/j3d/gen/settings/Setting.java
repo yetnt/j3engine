@@ -1,20 +1,16 @@
 package com.j3d.gen.settings;
 
 import com.j3d.StaticRefs;
-import com.j3d.engine.react.events.EventEmitterInterface;
-import com.j3d.engine.react.events.EventListener;
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.payloads.SettingUpdatedPayload;
+import com.j3d.engine.react.pubsub.*;
+import com.j3d.engine.react.pubsub.payloads.SettingUpdatedNotificaiton;
 import com.j3d.gen.settings.classes.CameraProperties;
-import com.j3d.gen.settings.types.*;
 
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 
-import static com.j3d.engine.react.events.EventEmitter.*;
+import static com.j3d.engine.react.pubsub.Publisher.*;
 
 /**
  * A generic class representing a single setting.
@@ -35,15 +31,15 @@ import static com.j3d.engine.react.events.EventEmitter.*;
  * @see Settings
  * @see SettingsChild
  * @see SettingsParent
- * @see EventEmitterInterface
+ * @see PublisherInterface
  * @author Lehlogonolo Poole
  */
-public abstract non-sealed class Setting<T> implements SettingsChild, EventEmitterInterface {
+public abstract non-sealed class Setting<T> implements SettingsChild, PublisherInterface {
     private T value;
     private final String description;
     private final T defaultValue;
     private final String name;
-    private final ArrayList<EventListener> registered = new ArrayList<>();
+    private final ArrayList<Subscriber> registered = new ArrayList<>();
     private Function<T, Void> callback;
 
     /**
@@ -144,13 +140,13 @@ public abstract non-sealed class Setting<T> implements SettingsChild, EventEmitt
 
     /**
      * Sets the value of this setting and broadcasts an update event.
-     * @implNote If {@link EventType#SETTING_CODE_UPDATED} event needs to be avoided for some
+     * @implNote If {@link NotificationType#SETTING_CODE_UPDATED} event needs to be avoided for some
      * particular reason then rather use {@link #setValueNoBroadcast(Object)}
      * @param value The new value to set.
      */
     public void setValue(T value) {
         T old = setValueNoBroadcast(value);
-        broadcast(EventType.SETTING_CODE_UPDATED,new SettingUpdatedPayload<T>(
+        publish(NotificationType.SETTING_CODE_UPDATED,new SettingUpdatedNotificaiton<T>(
                 this, old, value
         ));
         if (StaticRefs.getMainPanel() != null)
@@ -167,7 +163,7 @@ public abstract non-sealed class Setting<T> implements SettingsChild, EventEmitt
      */
     public T setValueNoBroadcast(T value) {
         Settings.setPreferencesSaved(false);
-        broadcast(EventType.SUPDATED, new EventPayload<Object>(this) {});
+        publish(NotificationType.SUPDATED, new Notification<Object>(this) {});
         if (callback != null) callback.apply(value);
         T old = this.value;
         this.value = value;
@@ -201,49 +197,49 @@ public abstract non-sealed class Setting<T> implements SettingsChild, EventEmitt
     }
 
     /**
-     * Attaches an {@link EventListener} to this setting to receive updates.
-     * @param event The listener to attach.
+     * Attaches an {@link Subscriber} to this setting to receive updates.
+     * @param event The subscriber to attach.
      */
     @Override
-    public void attachListener(EventListener event) {
-        genericAttach(registered, event);
+    public void subscribe(Subscriber event) {
+        genericSubscribe(registered, event);
     }
 
     /**
-     * Detaches an {@link EventListener} from this setting.
-     * @param event The listener to detach.
+     * Detaches an {@link Subscriber} from this setting.
+     * @param event The subscriber to detach.
      */
     @Override
-    public void detachListener(EventListener event) {
-        genericDetach(registered, event);
+    public void unsubscribe(Subscriber event) {
+        genericUnsubscribe(registered, event);
     }
 
     /**
-     * Detaches all registered {@link EventListener}s from this setting.
+     * Detaches all registered {@link Subscriber}s from this setting.
      */
     @Override
-    public void detachAll() {
-        genericDetachAll(registered);
+    public void unsubscribeAll() {
+        genericUnsubscribeAll(registered);
     }
 
     /**
      * Broadcasts an event of a specific type with associated properties to all registered listeners.
-     * @param <K> The emitter of the payload.
-     * @param eventType The type of the event to broadcast.
+     * @param <K> The publisher of the payload.
+     * @param notificationType The type of the event to broadcast.
      * @param properties The payload containing event-specific data.
      */
     @Override
-    public <K> void broadcast(EventType eventType, EventPayload<K> properties) {
-        genericBroadcast(registered, eventType, properties);
+    public <K> void publish(NotificationType notificationType, Notification<K> properties) {
+        genericPublish(registered, notificationType, properties);
     }
 
     /**
-     * Checks if a specific {@link EventListener} is currently attached to this setting.
-     * @param e The listener to check.
-     * @return {@code true} if the listener is attached, {@code false} otherwise.
+     * Checks if a specific {@link Subscriber} is currently attached to this setting.
+     * @param e The subscriber to check.
+     * @return {@code true} if the subscriber is attached, {@code false} otherwise.
      */
     @Override
-    public boolean isAttached(EventListener e) {
+    public boolean isSubscribed(Subscriber e) {
         return registered.contains(e);
     }
 

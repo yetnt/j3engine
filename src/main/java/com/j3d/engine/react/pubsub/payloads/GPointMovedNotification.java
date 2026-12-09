@@ -1,7 +1,7 @@
-package com.j3d.engine.react.events.payloads;
+package com.j3d.engine.react.pubsub.payloads;
 
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
+import com.j3d.engine.react.pubsub.Notification;
+import com.j3d.engine.react.pubsub.NotificationType;
 import com.j3d.engine.scene.nodes.geometry.GLine;
 import com.j3d.engine.scene.nodes.geometry.GPoint;
 import com.j3d.engine.scene.nodes.geometry.GTri;
@@ -13,11 +13,11 @@ import com.j3d.engine.scene.nodes.geometry.GTri;
  * Event Payload for when a GPoint moves and the parent geometry be it a {@link GLine}, {@link GTri}, etc,
  * needs say it's centroid to be recalculated to maintain consistency.
  * @see GPoint
- * @see EventType#GPOINT_RECALC_PIVOT
+ * @see NotificationType#GPOINT_RECALC_PIVOT
  * @author Lehlogonolo Poole
  */
-public class GPointMovedEvent extends EventPayload<GPoint> {
-    public GPointMovedEvent(GPoint e) {
+public class GPointMovedNotification extends Notification<GPoint> {
+    public GPointMovedNotification(GPoint e) {
         super(e);
     }
 }

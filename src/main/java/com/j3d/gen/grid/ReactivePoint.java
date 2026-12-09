@@ -4,8 +4,8 @@ import com.j3d.engine.math.CartesianPoint;
 import com.j3d.engine.math.ScreenPoint;
 import com.j3d.engine.math.convert.ConversionWithOffset;
 import com.j3d.engine.math.plane.AxisPlane;
-import com.j3d.engine.react.events.*;
-import com.j3d.engine.react.events.payloads.ReactivePointInvalidatedPayload;
+import com.j3d.engine.react.pubsub.*;
+import com.j3d.engine.react.pubsub.payloads.ReactivePointInvalidatedNotification;
 import com.j3d.engine.scene.nodes.geometry.GObject;
 import com.j3d.engine.scene.nodes.geometry.GPoint;
 import com.j3d.ui.theme.J3DTheme;
@@ -16,18 +16,18 @@ import java.util.ArrayList;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-public class ReactivePoint extends Point implements EventEmitterAndListenerInterface {
+public class ReactivePoint extends Point implements PubAndSubInterface {
 
     GPoint gp;
     Supplier<AxisPlane> axisPlaneSuppler;
     Function<CartesianPoint, CartesianPoint> pointRounder;
-    ArrayList<EventListener> events = new ArrayList<>();
+    ArrayList<Subscriber> events = new ArrayList<>();
     boolean invalid = false;
 
     public ReactivePoint(GPoint gPoint, Supplier<AxisPlane> axisPlaneSupplier, Function<CartesianPoint, CartesianPoint> pointRounder) {
         this.gp = gPoint;
         this.pointRounder = pointRounder;
-        gPoint.attachListener(this);
+        gPoint.subscribe(this);
         this.axisPlaneSuppler = axisPlaneSupplier;
     }
 
@@ -36,7 +36,7 @@ public class ReactivePoint extends Point implements EventEmitterAndListenerInter
         AxisPlane axisPlane = axisPlaneSuppler.get();
         if (!axisPlane.toNormalPlane().onPlane(gp.getPivot())) {
             invalid = true;
-            broadcast(EventType.REACTIVE_POINT_INVALIDATED, new ReactivePointInvalidatedPayload(this));
+            publish(NotificationType.REACTIVE_POINT_INVALIDATED, new ReactivePointInvalidatedNotification(this));
         }
         return pointRounder.apply(axisPlane.fromWorld(gp.getPivot()));
     }
@@ -67,41 +67,41 @@ public class ReactivePoint extends Point implements EventEmitterAndListenerInter
     }
 
     @Override
-    public <K> void onEvent(EventType event, EventPayload<K> properties) {
-        if (event == EventType.GPOINT_RECALC_PIVOT) {
+    public <K> void onNotif(NotificationType notificationType, Notification<K> notification) {
+        if (notificationType == NotificationType.GPOINT_RECALC_PIVOT) {
             boolean onPlane = axisPlaneSuppler.get()
                     .toNormalPlane()
                     .onPlane(gp.getPivot());
             if (!onPlane) {
                 invalid = true;
-                broadcast(EventType.REACTIVE_POINT_INVALIDATED, new EventPayload<>(this) {
+                publish(NotificationType.REACTIVE_POINT_INVALIDATED, new Notification<>(this) {
                 });
             }
         }
     }
 
     @Override
-    public void attachListener(EventListener event) {
-        EventEmitter.genericAttach(events, event);
+    public void subscribe(Subscriber event) {
+        Publisher.genericSubscribe(events, event);
     }
 
     @Override
-    public void detachListener(EventListener event) {
-        EventEmitter.genericDetach(events, event);
+    public void unsubscribe(Subscriber event) {
+        Publisher.genericUnsubscribe(events, event);
     }
 
     @Override
-    public void detachAll() {
-        EventEmitter.genericDetachAll(events);
+    public void unsubscribeAll() {
+        Publisher.genericUnsubscribeAll(events);
     }
 
     @Override
-    public <K> void broadcast(EventType eventType, EventPayload<K> properties) {
-        EventEmitter.genericBroadcast(events, eventType, properties);
+    public <K> void publish(NotificationType notificationType, Notification<K> properties) {
+        Publisher.genericPublish(events, notificationType, properties);
     }
 
     @Override
-    public boolean isAttached(EventListener e) {
+    public boolean isSubscribed(Subscriber e) {
         return events.contains(e);
     }
 

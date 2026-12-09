@@ -4,9 +4,9 @@
  */
 package com.j3d.ui.settings.panels;
 
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.payloads.SettingUpdatedPayload;
+import com.j3d.engine.react.pubsub.Notification;
+import com.j3d.engine.react.pubsub.NotificationType;
+import com.j3d.engine.react.pubsub.payloads.SettingUpdatedNotificaiton;
 import com.j3d.gen.settings.types.StringSetting;
 import com.j3d.ui.theme.J3DTheme;
 
@@ -89,9 +89,9 @@ public final class EnterValueSPanel extends AbstractPanel<StringSetting, String>
     // End of variables declaration//GEN-END:variables
 
     @Override
-    public <K> void onEvent(EventType event, EventPayload<K> properties) {
-        if (event != EventType.SETTING_CODE_UPDATED) return;
-        if (properties instanceof SettingUpdatedPayload<?> sp) {
+    public <K> void onNotif(NotificationType notificationType, Notification<K> notification) {
+        if (notificationType != NotificationType.SETTING_CODE_UPDATED) return;
+        if (notification instanceof SettingUpdatedNotificaiton<?> sp) {
             jTextField1.setText((String) sp.getNewValue());
         }
     }

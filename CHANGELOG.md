@@ -173,3 +173,5 @@ of the current testing environment.
 * New `GPolygon`
 * New `GPolyline`
 * Add `CapableEvent(Listener/Emitter)`
+* All *Events* have been renamed to *Publish/Subscribe/Notification*
+  * `com.j3d.engine.react.events` has moved to `com.j3d.engine.react.pubsub`

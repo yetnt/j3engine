@@ -2,9 +2,9 @@ package com.j3d.engine.scene.nodes.geometry;
 
 import com.j3d.engine.geometry.Segment;
 import com.j3d.engine.math.matrix.Vector3;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.IdempotentEventListener;
-import com.j3d.engine.react.events.payloads.GPointMovedEvent;
+import com.j3d.engine.react.pubsub.NotificationType;
+import com.j3d.engine.react.pubsub.IdempotentSubscriber;
+import com.j3d.engine.react.pubsub.payloads.GPointMovedNotification;
 import com.j3d.engine.scene.copy.CopyProperties;
 import com.j3d.engine.scene.copy.InvalidCopyException;
 import com.j3d.engine.scene.draw.RenderState;
@@ -23,7 +23,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 public final class GPolyline extends GObject implements
-        IdempotentEventListener<GPointMovedEvent, Vector3>, DecomposeWhenDrawn<Segment>,
+        IdempotentSubscriber<GPointMovedNotification, Vector3>, DecomposeWhenDrawn<Segment>,
         GHasList {
 
     ArrayList<GPoint> points;
@@ -43,7 +43,7 @@ public final class GPolyline extends GObject implements
 
         this.points = points;
         points.forEach(point -> {
-            point.attachListener(this);
+            point.subscribe(this);
             point.addParent(this);
         });
         setPivot(Vector3.reduceToVector3(points.stream().map(GPoint::getPivot).toList(), Vector3::add).div(points.size()));
@@ -68,8 +68,8 @@ public final class GPolyline extends GObject implements
         points.forEach(point -> {
             if (point != null) {
                 point.explode(this);
-                detachListener(point);
-                point.detachListener(this);
+                unsubscribe(point);
+                point.unsubscribe(this);
             }
         });
         return points;
@@ -98,7 +98,7 @@ public final class GPolyline extends GObject implements
     }
 
     @Override
-    public void handlePossibleDuplicates(EventType type, GPointMovedEvent payload) {
+    public void handlePossibleDuplicates(NotificationType type, GPointMovedNotification payload) {
         Vector3 newPiv = Vector3.reduceToVector3(points.stream().map(GPoint::getPivot).toList(), Vector3::add).div(points.size());
         if (!newPiv.equals(getDupeObjectToCheck())) {
             setPivot(newPiv);

@@ -1,8 +1,8 @@
 package com.j3d.gen.guide;
 
 import com.j3d.StaticRefs;
-import com.j3d.engine.react.events.*;
-import com.j3d.engine.react.events.payloads.GuideInfoClosingPayload;
+import com.j3d.engine.react.pubsub.*;
+import com.j3d.engine.react.pubsub.payloads.GuideInfoClosingNotification;
 
 import javax.swing.*;
 import java.time.LocalTime;
@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.function.Supplier;
 
-public class GuideFlow extends EventEmitterAndListener {
+public class GuideFlow extends PubAndSub {
     ArrayList<GuideInfo> guides = new ArrayList<>();
     private int totalSize = 0;
     LinkedHashSet<GuideInfo> allGuides = new LinkedHashSet<>();
@@ -116,16 +116,16 @@ public class GuideFlow extends EventEmitterAndListener {
     private LocalTime lastTime = LocalTime.now();
 
     /**
-     * Handles events, specifically {@link EventType#GUIDE_CLOSING} to advance the guide flow.
+     * Handles events, specifically {@link NotificationType#GUIDE_CLOSING} to advance the guide flow.
      *
-     * @param event The type of the event.
-     * @param properties The payload containing event-specific data.
+     * @param notificationType The type of the event.
+     * @param notification The payload containing event-specific data.
      */
     @Override
-    public <K> void onEvent(EventType event, EventPayload<K> properties) {
-        if (event == EventType.GUIDE_CLOSING) {
-            GuideInfoClosingPayload
-                    event1 = (GuideInfoClosingPayload) properties;
+    public <K> void onNotif(NotificationType notificationType, Notification<K> notification) {
+        if (notificationType == NotificationType.GUIDE_CLOSING) {
+            GuideInfoClosingNotification
+                    event1 = (GuideInfoClosingNotification) notification;
             if (event1.getId().equals(guides.getFirst().getId())) {
                  if (lastTime.plusSeconds(DEB).isAfter(LocalTime.now())) return;
                 lastTime = LocalTime.now();

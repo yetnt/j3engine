@@ -10,9 +10,9 @@ import com.j3d.engine.interact.cmd.commands.transform.handles.HandleType;
 import com.j3d.engine.interact.cmd.commands.transform.mouse.TransformMouseOwner;
 import com.j3d.engine.interact.cmd.commands.transform.mouse.TranslateMouseOwner;
 import com.j3d.engine.math.matrix.Vector3;
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.payloads.SnapPayload;
+import com.j3d.engine.react.pubsub.Notification;
+import com.j3d.engine.react.pubsub.NotificationType;
+import com.j3d.engine.react.pubsub.payloads.SnapNotification;
 import com.j3d.engine.scene.nodes.geometry.GObject;
 import com.j3d.ui.SafeJLabel;
 import org.jetbrains.annotations.NotNull;
@@ -158,9 +158,9 @@ public class TranslateSelection extends AbstractTransform {
     }
 
     @Override
-    public <K> void onEvent(EventType event, EventPayload<K> properties) {
-        super.onEvent(event, properties);
-        if (event == EventType.SNAP_TO_OBJ && properties instanceof SnapPayload sp) {
+    public <K> void onNotif(NotificationType notificationType, Notification<K> notification) {
+        super.onNotif(notificationType, notification);
+        if (notificationType == NotificationType.SNAP_TO_OBJ && notification instanceof SnapNotification sp) {
             if (translateMouseOwner.isNotOwner()) return;
 
             GObject snap = sp.getSnap();

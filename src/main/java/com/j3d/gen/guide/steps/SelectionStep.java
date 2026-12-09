@@ -2,9 +2,9 @@ package com.j3d.gen.guide.steps;
 
 import com.j3d.engine.interact.selection.SelectionManager;
 import com.j3d.engine.interact.selection.SelectionUI;
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.payloads.SelectionEventPayload;
+import com.j3d.engine.react.pubsub.Notification;
+import com.j3d.engine.react.pubsub.NotificationType;
+import com.j3d.engine.react.pubsub.payloads.SelectionNotification;
 import com.j3d.engine.scene.nodes.geometry.GObject;
 import com.j3d.engine.scene.nodes.geometry.GPoint;
 import com.j3d.gen.guide.Anchor;
@@ -102,10 +102,10 @@ public class SelectionStep extends GuideInfo {
     }
 
     @Override
-    public <K> void onEvent(EventType event, EventPayload<K> properties) {
-        if (event == EventType.X_SELECTED) {
-            SelectionEventPayload payload
-                    = (SelectionEventPayload) properties;
+    public <K> void onNotif(NotificationType notificationType, Notification<K> notification) {
+        if (notificationType == NotificationType.X_SELECTED) {
+            SelectionNotification payload
+                    = (SelectionNotification) notification;
 
             // user must've selected a single object
             if (payload.getSelectedSet().size() != 1) return;

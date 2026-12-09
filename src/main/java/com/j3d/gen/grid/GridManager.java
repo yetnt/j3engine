@@ -9,10 +9,10 @@ import com.j3d.engine.math.convert.Offset;
 import com.j3d.engine.math.matrix.Vector3;
 import com.j3d.engine.math.plane.AxisPlane;
 import com.j3d.engine.math.plane.NormalPlane;
-import com.j3d.engine.react.events.EventListener;
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.payloads.ReactivePointInvalidatedPayload;
+import com.j3d.engine.react.pubsub.Subscriber;
+import com.j3d.engine.react.pubsub.Notification;
+import com.j3d.engine.react.pubsub.NotificationType;
+import com.j3d.engine.react.pubsub.payloads.ReactivePointInvalidatedNotification;
 import com.j3d.engine.scene.SceneManager;
 import com.j3d.engine.scene.find.FindResult;
 import com.j3d.engine.scene.find.Finder;
@@ -35,7 +35,7 @@ import java.util.stream.Collectors;
 
 import static com.j3d.ui.engine.floating.grid2d.Grid2DPanel.mousePosInPanel;
 
-public class GridManager implements EventListener {
+public class GridManager implements Subscriber {
 
     private final ArrayList<GridObject<?>> objects = new ArrayList<>();
     private final int ovalRadius = 10;
@@ -100,7 +100,7 @@ public class GridManager implements EventListener {
 
             ReactivePoint reactivePoint = new ReactivePoint(gPoint, this::getAxisPlane, panel::roundPoint);
 
-            reactivePoint.attachListener(this);
+            reactivePoint.subscribe(this);
 
             objects.add(reactivePoint);
         }
@@ -117,17 +117,17 @@ public class GridManager implements EventListener {
 
     public void removeReactivePoint(ReactivePoint point) {
         objects.remove(point);
-        point.getGPoint().detachListener(point);
-        point.detachAll();
+        point.getGPoint().unsubscribe(point);
+        point.unsubscribeAll();
     }
 
     @Override
-    public <K> void onEvent(EventType event, EventPayload<K> properties) {
-        if (event == EventType.REACTIVE_POINT_INVALIDATED) {
-            ReactivePointInvalidatedPayload payload =
-                    (ReactivePointInvalidatedPayload) properties;
+    public <K> void onNotif(NotificationType notificationType, Notification<K> notification) {
+        if (notificationType == NotificationType.REACTIVE_POINT_INVALIDATED) {
+            ReactivePointInvalidatedNotification payload =
+                    (ReactivePointInvalidatedNotification) notification;
 
-            removeReactivePoint(payload.getEmitter());
+            removeReactivePoint(payload.getPublisher());
         }
     }
 

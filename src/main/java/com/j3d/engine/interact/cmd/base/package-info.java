@@ -93,7 +93,7 @@
  *             "conditions" and live within {@link com.j3d.engine.interact.cmd.base}. These conditions
  *             are usually stored within the command itself via composition, and only run within the own command's
  *             {@link com.j3d.engine.interact.cmd.base.Command#run(com.j3d.engine.interact.cmd.Invoker, com.j3d.ui.SafeJLabel, String, Object[], java.util.ArrayList)}.
- *             These conditions work by using {@link com.j3d.engine.react.events.EventEmitter} to continue
+ *             These conditions work by using {@link Publisher} to continue
  *             command execution if the condition passes. (Commands with these conditions usually also implement {@link com.j3d.engine.interact.cmd.base.SemiStatefulCommand}
  *             as the command can continue at any time and other commands need to be blocked.)
  *         </li>
@@ -102,3 +102,5 @@
  * @author Lehlogonolo Poole
  */
 package com.j3d.engine.interact.cmd.base;
+
+import com.j3d.engine.react.pubsub.Publisher;

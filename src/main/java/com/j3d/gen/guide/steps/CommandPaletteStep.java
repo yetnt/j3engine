@@ -2,9 +2,9 @@ package com.j3d.gen.guide.steps;
 
 import com.j3d.engine.interact.cmd.CommandsManager;
 import com.j3d.engine.interact.cmd.commands.camera.orbit.OrbitCmd;
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.payloads.StatefulCommandCompletedPayload;
+import com.j3d.engine.react.pubsub.Notification;
+import com.j3d.engine.react.pubsub.NotificationType;
+import com.j3d.engine.react.pubsub.payloads.StatefulCommandCompletedNotification;
 import com.j3d.gen.guide.Anchor;
 import com.j3d.gen.guide.GuideInfo;
 import com.j3d.gen.guide.GuidePanelAdapter;
@@ -118,11 +118,11 @@ public class CommandPaletteStep extends GuideInfo {
     }
 
     @Override
-    public <K> void onEvent(EventType event, EventPayload<K> properties) {
-        if (event == EventType.STATEFUL_COMMAND_COMPLETED) {
-            StatefulCommandCompletedPayload
-                    payload =(StatefulCommandCompletedPayload) properties;
-            if (payload.getEmitter() instanceof OrbitCmd) {
+    public <K> void onNotif(NotificationType notificationType, Notification<K> notification) {
+        if (notificationType == NotificationType.STATEFUL_COMMAND_COMPLETED) {
+            StatefulCommandCompletedNotification
+                    payload =(StatefulCommandCompletedNotification) notification;
+            if (payload.getPublisher() instanceof OrbitCmd) {
                 close();
             }
         }

@@ -4,10 +4,7 @@ import com.j3d.StaticRefs;
 import com.j3d.engine.interact.cmd.commands.transform.TransformCmd;
 import com.j3d.engine.interact.input.keyboard.J3Key;
 import com.j3d.engine.interact.selection.SelectionManager;
-import com.j3d.engine.react.events.EventEmitterInterface;
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventReactor;
-import com.j3d.engine.react.events.EventType;
+import com.j3d.engine.react.pubsub.*;
 import com.j3d.ui.SafeJLabel;
 import io.github.yetnt.utils.builders.InlineHTML;
 import io.github.yetnt.utils.tuple.SamePair;
@@ -42,26 +39,26 @@ import java.util.function.Supplier;
  */
 public final class SelectionPreCondition implements PreCommandExecution {
 
-    private final EventReactor passListener;
-    private final EventReactor failListener;
+    private final EphemeralSubscriber passListener;
+    private final EphemeralSubscriber failListener;
     private final Runnable cleanup;
     private final Runnable commandEndCleanup;
     private final String  text;
 
     public SelectionPreCondition(Runnable success, Runnable extraCleanup, String text) {
         this.text = text;
-        passListener = new EventReactor() {
+        passListener = new EphemeralSubscriber() {
             @Override
-            public <K> void onEvent(EventType event, EventPayload<K> properties) {
+            public <K> void onNotif(NotificationType notificationType, Notification<K> notification) {
                 if (getCondition().get()) {
                     cleanup.run();
                     success.run();
-                } else failListener.onEvent(event, properties);
+                } else failListener.onNotif(notificationType, notification);
             }
         };
-        failListener = new EventReactor() {
+        failListener = new EphemeralSubscriber() {
             @Override
-            public <K> void onEvent(EventType event, EventPayload<K> properties) {
+            public <K> void onNotif(NotificationType notificationType, Notification<K> notification) {
                 cleanup.run();
                 StaticRefs.throwIfNull(StaticRefs.getCommandParser()).safeJLabel().clearHigher();
                 StaticRefs.throwIfNull(StaticRefs.getHoverLabel()).error("No selection was made. Command Aborted");
@@ -71,13 +68,13 @@ public final class SelectionPreCondition implements PreCommandExecution {
                 new AbstractAction() {
                     @Override
                     public void actionPerformed(ActionEvent e) {
-                        failListener.onEvent(null, null);
+                        failListener.onNotif(null, null);
                     }
                 };
         AbstractAction succ = new AbstractAction() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                passListener.onEvent(null, null);
+                passListener.onNotif(null, null);
             }
         };
         J3Key key = new J3Key("succEnter", true).setKeyStroke(
@@ -95,8 +92,8 @@ public final class SelectionPreCondition implements PreCommandExecution {
             StaticRefs.throwIfNull(StaticRefs.getGlobalKeybinds()).removeJ3Key(quitKey.getId());
         };
         commandEndCleanup = () -> {
-            getEventEmitterToAttachTo().detachListener(failListener);
-            getEventEmitterToAttachTo().detachListener(passListener);
+            getEventEmitterToAttachTo().unsubscribe(failListener);
+            getEventEmitterToAttachTo().unsubscribe(passListener);
         };
     }
 
@@ -111,7 +108,7 @@ public final class SelectionPreCondition implements PreCommandExecution {
     }
 
     /**
-     * Finalises the clean-up process by detaching the pass and fail listeners from the event emitter.
+     * Finalises the clean-up process by detaching the pass and fail listeners from the notification publisher.
      * This should be called when the command has either successfully proceeded or been aborted.
      */
     public void finaliseCleanup() {
@@ -119,17 +116,17 @@ public final class SelectionPreCondition implements PreCommandExecution {
     }
 
     @Override
-    public EventReactor getPassListener() {
+    public EphemeralSubscriber getPassListener() {
         return passListener;
     }
 
     @Override
-    public EventReactor getFailListener() {
+    public EphemeralSubscriber getFailListener() {
         return failListener;
     }
 
     @Override
-    public EventEmitterInterface getEventEmitterToAttachTo() {
+    public PublisherInterface getEventEmitterToAttachTo() {
         return SelectionManager.selectionMouseOwner;
     }
 

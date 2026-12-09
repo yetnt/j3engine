@@ -4,10 +4,10 @@ import com.j3d.StaticConfig;
 import com.j3d.StaticRefs;
 import com.j3d.engine.geometry.Triangle;
 import com.j3d.engine.math.matrix.Vector3;
-import com.j3d.engine.react.events.EventPayload;
-import com.j3d.engine.react.events.EventType;
-import com.j3d.engine.react.events.IdempotentEventListener;
-import com.j3d.engine.react.events.payloads.GPointMovedEvent;
+import com.j3d.engine.react.pubsub.Notification;
+import com.j3d.engine.react.pubsub.NotificationType;
+import com.j3d.engine.react.pubsub.IdempotentSubscriber;
+import com.j3d.engine.react.pubsub.payloads.GPointMovedNotification;
 import com.j3d.engine.scene.SceneManager;
 import com.j3d.engine.scene.copy.CopyProperties;
 import com.j3d.engine.scene.copy.InvalidCopyException;
@@ -59,7 +59,7 @@ import java.util.stream.Stream;
  * @see GPoint
  * @see GLine
  */
-public final class GTri extends GObject implements IdempotentEventListener<GPointMovedEvent, Vector3>, DecomposeWhenDrawn<Triangle> {
+public final class GTri extends GObject implements IdempotentSubscriber<GPointMovedNotification, Vector3>, DecomposeWhenDrawn<Triangle> {
     /**
      * Leg A, connected to Leg B and Leg C
      */
@@ -146,9 +146,9 @@ public final class GTri extends GObject implements IdempotentEventListener<GPoin
         B.addParents(LegA, LegB);
         C.addParents(LegB, LegC);
 
-        A.attachListener(this);
-        B.attachListener(this);
-        C.attachListener(this);
+        A.subscribe(this);
+        B.subscribe(this);
+        C.subscribe(this);
 
         setPivot(A.getPivot().add(B.getPivot()).add(C.getPivot()).div(3));
 
@@ -222,7 +222,7 @@ public final class GTri extends GObject implements IdempotentEventListener<GPoin
         LegC.addParent(this);
 
         Arrays.stream(points).collect(Collectors.toSet()).forEach(
-                p -> p.attachListener(this)
+                p -> p.subscribe(this)
         );
 
         setWinding(points[0], points[2], points[4]);
@@ -441,9 +441,9 @@ public final class GTri extends GObject implements IdempotentEventListener<GPoin
     }
 
     @Override
-    public void onEvent(EventType event, EventPayload properties) {
-        if (event == EventType.GPOINT_RECALC_PIVOT && properties instanceof GPointMovedEvent p)
-            handlePossibleDuplicates(event, p);
+    public void onNotif(NotificationType notificationType, Notification notification) {
+        if (notificationType == NotificationType.GPOINT_RECALC_PIVOT && notification instanceof GPointMovedNotification p)
+            handlePossibleDuplicates(notificationType, p);
     }
 
     @Override
@@ -452,7 +452,7 @@ public final class GTri extends GObject implements IdempotentEventListener<GPoin
     }
 
     @Override
-    public void handlePossibleDuplicates(EventType type, GPointMovedEvent payload) {
+    public void handlePossibleDuplicates(NotificationType type, GPointMovedNotification payload) {
         Vector3 piv = getLegA().getA().getPivot().add(getLegB().getA().getPivot()).add(getLegC().getA().getPivot()).div(3);
         if (!piv.equals(getDupeObjectToCheck())) {
             setPivot(piv);
@@ -469,13 +469,13 @@ public final class GTri extends GObject implements IdempotentEventListener<GPoin
            ArrayList<GPoint> pointStream = line.explode(this);
            line.removeParent(this);
            points.addAll(pointStream);
-           detachListener(line);
-           line.getPointStream().forEach(this::detachListener);
+           unsubscribe(line);
+           line.getPointStream().forEach(this::unsubscribe);
         });
         points.forEach(p -> {
             if (p != null) {
-                this.detachListener(p);
-                p.detachListener(this);
+                this.unsubscribe(p);
+                p.unsubscribe(this);
             }
         });
         LegA = null;

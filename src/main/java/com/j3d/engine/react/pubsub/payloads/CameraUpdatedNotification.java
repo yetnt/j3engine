@@ -1,17 +1,17 @@
-package com.j3d.engine.react.events.payloads;
+package com.j3d.engine.react.pubsub.payloads;
 
 import com.j3d.StaticRefs;
 import com.j3d.engine.math.matrix.Vector3;
 import com.j3d.engine.math.rot.Rotation;
-import com.j3d.engine.react.events.EventPayload;
+import com.j3d.engine.react.pubsub.Notification;
 import com.j3d.engine.scene.Camera;
 
-public class CameraUpdatedEventPayload extends EventPayload<Camera> {
+public class CameraUpdatedNotification extends Notification<Camera> {
 
     private Vector3 position;
     private Rotation rotation;
 
-    public CameraUpdatedEventPayload(Vector3 pos, Rotation rot) {
+    public CameraUpdatedNotification(Vector3 pos, Rotation rot) {
         super(StaticRefs.getCamera());
         this.position = pos;
         this.rotation = rot;
