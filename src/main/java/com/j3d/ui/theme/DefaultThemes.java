@@ -140,7 +140,7 @@ public enum DefaultThemes {
         this.themeEntry = entry;
     }
 
-    private ThemeEntry themeEntry;
+    private final ThemeEntry themeEntry;
 
     public ThemeEntry getThemeEntry() {
         return themeEntry;
